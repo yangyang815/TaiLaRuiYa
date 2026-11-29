@@ -96,7 +96,8 @@ Page({
     const stats = []
     if (e) {
       if (e.dmg) stats.push(["伤害", e.dmg])
-      if (e.use) stats.push(["使用时间", e.use])
+      // use 双语义：武器存使用时间数字，材料存"用于合成…"文本；数字才算使用时间
+      if (e.use && /^[0-9.]+$/.test(String(e.use))) stats.push(["使用时间", e.use])
       if (e.kb) stats.push(["击退", e.kb])
       if (e.mana) stats.push(["魔力消耗", e.mana])
       if (e.crit) stats.push(["暴击率", e.crit + "%"])
@@ -118,6 +119,13 @@ Page({
       obText = "击败「" + bossName + "」后掉落" + (e.rate ? "，掉率 " + e.rate : "") + "。"
     }
     const obLinks = buildObLinks(obText)
+    // 用途：purpose 字段（武器定位文本）优先；use 为文本（材料合成去向）兜底；
+    // use 为纯数字（武器使用时间）时不算用途，避免详情页出现"用途 16"这种纯数字
+    let usageText = ""
+    if (e) {
+      if (e.purpose) usageText = e.purpose
+      else if (e.use && !/^[0-9.]+$/.test(String(e.use))) usageText = String(e.use)
+    }
     this.setData({
       statusBarHeight: (app.globalData.sys && app.globalData.sys.statusBarHeight) || 20,
       capsuleRight: app.globalData.capsuleRight || 100,
@@ -133,7 +141,8 @@ Page({
       detailLines: detailLines,
       stats: stats,
       obText: obText,
-      obLinks: obLinks
+      obLinks: obLinks,
+      usageText: usageText
     })
     if (e) wx.setNavigationBarTitle({ title: "灾厄图鉴 · " + e.n })
   },

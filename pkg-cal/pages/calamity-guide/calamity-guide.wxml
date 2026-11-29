@@ -17,7 +17,7 @@
   <view class="strat-cta tappable" bindtap="goCareer">
     <view class="col flex-1">
       <text class="strat-t">⚔️ 查看「五职业配装指南」</text>
-      <text class="strat-s">近战 / 远程 / 魔法 / 召唤 / 盗贼 · 14 个进度节点</text>
+      <text class="strat-s">近战 / 远程 / 魔法 / 召唤 / 盗贼 · 19 个进度节点</text>
     </view>
     <text class="strat-go">›</text>
   </view>

@@ -302,9 +302,16 @@ try {
   const badNext = cal.bosses.filter(b => b.nextId && !ids.includes(b.nextId))
   if (badNext.length) fail('灾厄 nextId 指向不存在的 Boss: ' + badNext.map(b => b.id).join(', '))
   else ok('灾厄下一站链路有效')
-  if (calMech.guides.length !== 4) fail('灾厄机制应为 4 篇，实际 ' + calMech.guides.length)
+  if (calMech.guides.length !== 10) fail('灾厄机制应为 10 篇，实际 ' + calMech.guides.length)
   else if (calMech.faq.length < 6) fail('灾厄 FAQ 不足 6 条')
-  else ok('灾厄机制 4 篇 + FAQ ' + calMech.faq.length + ' 条')
+  else {
+    const mechIds = calMech.guides.map(g => g.id)
+    const mechDup = mechIds.filter((v, i, a) => a.indexOf(v) !== i)
+    const mechBad = calMech.guides.filter(g => !g.id || !g.n || !Array.isArray(g.paras) || !g.paras.length || g.paras.some(p => /\[\[|\{\{物品链接|\{\{n2/.test(p)))
+    if (mechDup.length) fail('灾厄机制 id 重复: ' + mechDup.join(', '))
+    else if (mechBad.length) fail('灾厄机制字段异常: ' + mechBad.map(g => g.id || g.n).join(', '))
+    else ok('灾厄机制 10 篇 + FAQ ' + calMech.faq.length + ' 条')
+  }
 
   // 物品图鉴（批次1：Boss 掉落武器/饰品/药水/召唤物）
   const calItems = require('../pkg-cal/data/calamity-items')
@@ -316,6 +323,13 @@ try {
   const badBoss = calItems.items.filter(i => i.boss && !ids.includes(i.boss))
   if (badBoss.length) throw new Error('物品 boss 引用悬空: ' + badBoss.map(i => i.id).join(', '))
   ok('灾厄物品图鉴 ' + calItems.items.length + ' 条字段完整、boss 引用有效')
+  // 武器条目必须有 purpose 用途文本（防止详情页用途区块显示使用时间数字）
+  const wItems = calItems.items.filter(i => i.cat === 'weapon')
+  const noPurpose = wItems.filter(i => !i.purpose || /^[0-9.]+$/.test(String(i.purpose)))
+  if (noPurpose.length) throw new Error('武器缺用途文本: ' + noPurpose.slice(0, 5).map(i => i.id).join(', '))
+  const badCls = wItems.filter(i => !i.cls)
+  if (badCls.length) throw new Error('武器缺职业定位: ' + badCls.map(i => i.id).join(', '))
+  ok('灾厄武器 ' + wItems.length + ' 条用途文本与职业定位全覆盖')
   // 模块 B：26 篇深度攻略全覆盖断言
   const strat = require('../pkg-cal/data/calamity-strategies')
   const stratMiss = ids.filter(id => !strat.strategies[id])

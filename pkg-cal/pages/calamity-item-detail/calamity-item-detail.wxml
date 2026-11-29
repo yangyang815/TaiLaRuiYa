@@ -49,10 +49,10 @@
       </view>
     </block>
 
-    <!-- 用途：合成去向（材料条目反查生成） -->
-    <block wx:if="{{e.use}}">
+    <!-- 用途：武器定位说明 / 材料合成去向 -->
+    <block wx:if="{{usageText}}">
       <view class="sec-title"><view class="diamond" /><text class="sec-t">用途</text></view>
-      <view class="ob-line card">{{e.use}}</view>
+      <view class="ob-line card">{{usageText}}</view>
     </block>
 
     <!-- 获取方式：正文说明（对齐原版 obtain 区块，物品名可点击跳转） -->
