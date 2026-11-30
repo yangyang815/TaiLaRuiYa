@@ -130,7 +130,7 @@ function makeCard(opts) {
       ctx.fillRect(cx - box, iy - box, box * 2, box * 2);
       if (o.icon) {
         const img = cv.createImage();
-        img.onload = () => {
+        const drawIcon = () => {
           try {
             console.log("[share-card] 图标加载成功:", o.icon, img.width + "x" + img.height);
             const sc = Math.min(box / img.width, box / img.height);
@@ -147,9 +147,26 @@ function makeCard(opts) {
             resolve("");
           }
         };
-        img.onerror = (err) => {
-          console.warn("[share-card] 图标加载失败:", o.icon, (err && err.errMsg) || "");
-          finish();
+        img.onload = drawIcon;
+        img.onerror = () => {
+          // 分包内路径在部分平台（iOS 真机）离屏 canvas 直接加载失败：
+          // 先用 getImageInfo 换成沙盒临时路径再重试一次（主包路径不受影响，仅兜底分包）
+          try {
+            wx.getImageInfo({
+              src: o.icon,
+              success: (res) => {
+                if (res && res.path) {
+                  console.log("[share-card] 分包图标已转临时路径重试:", o.icon);
+                  img.onload = drawIcon;
+                  img.onerror = () => finish();
+                  img.src = res.path;
+                } else finish();
+              },
+              fail: () => finish()
+            });
+          } catch (e) {
+            finish();
+          }
         };
         img.src = o.icon;
       } else {

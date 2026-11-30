@@ -1,6 +1,7 @@
 const BT = require("../../utils/back-top-behavior");
 const dex = require("../../utils/dex");
 const store = require("../../utils/store");
+const ads = require("../../utils/ads");
 const CATS = [
   { k: "", n: "全部" },
   { k: "progress", n: "流程" },
@@ -111,6 +112,10 @@ Page({
     const added = store.toggleFav("strat_" + this.data.s.id, "strategy");
     this.setData({ fav: added });
     wx.showToast({ title: added ? "已收藏" : "已取消收藏", icon: "none" });
+  },
+  onUnload() {
+    // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
+    ads.maybeShow("strategy");
   },
   onShareAppMessage() {
     const s = this.data.s;

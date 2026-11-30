@@ -3,8 +3,8 @@ const fmt = require("../../utils/fmt");
 const store = require("../../utils/store");
 const achv = require("../../utils/achievements");
 const remoteMsg = require("../../utils/remote-msg");
+const track = require("../../utils/track");
 const { startClock: startClock } = require("../../utils/clock");
-const fishUtil = require("../../utils/fishing");
 const bossGuides = require("../../data/bossGuides");
 const catSearch = require("../../utils/catalog-search");
 const wikiCraft = require("../../utils/wiki-craft");
@@ -290,10 +290,31 @@ Page({
         dex.ALL.filter((e) => e.type === "item").map((e) => (e.en || "").toLowerCase())
       );
       this._catPreload();
-      this.loadHot();
-      this.loadTopBadges();
-      this.refreshThemeBadge();
+      // 徽标 + 热门列表合并为一次 setData，减少启动期 IPC 排队
+      this.setData({
+        hotCat: this.data.hotCat,
+        hot: this.buildHot(this.data.hotCat),
+        ...this.buildBadges()
+      });
+      this.bindRemoteMsg();
     }, 0);
+  },
+  onReady() {
+    // 启动耗时埋点：官方 navigation 口径优先（含下载/注入/首屏渲染全过程），
+    // 低版本基础库退化为自算 launchTs（onLaunch → 首屏 ready）。按 300ms 一档分桶上报。
+    try {
+      const app = getApp();
+      if (app.globalData._perfDone) return;
+      app.globalData._perfDone = true;
+      let ms = -1;
+      try {
+        const nav =
+          wx.getPerformance && wx.getPerformance().getEntriesByType("navigation")[0];
+        if (nav && nav.duration) ms = nav.duration;
+      } catch (e0) {}
+      if (ms < 0 && app.globalData.launchTs) ms = Date.now() - app.globalData.launchTs;
+      if (ms >= 0) track.event("perf_launch_" + Math.min(9, Math.floor(ms / 300)));
+    } catch (e) {}
   },
   buildRecents() {
     return store
@@ -314,24 +335,24 @@ Page({
       })
       .slice(0, 5);
   },
-  refreshThemeBadge() {
+  buildBadges() {
+    // 角标三件套合并计算，供启动/onShow 一次 setData 使用
     const th = require("../../utils/theme");
-    const b =
-      !th.hasSeenTheme() && th.THEMES.some((x) => x.locked && th.getUnlocked().indexOf(x.id) < 0);
-    this.setData({ themeBadge: b });
-  },
-  loadTopBadges() {
-    this.setData({
+    return {
       hasMsgs: remoteMsg.unreadCount(store.getMsgRead()) > 0,
-      achvN: achv.summary().unlocked
-    });
+      achvN: achv.summary().unlocked,
+      themeBadge:
+        !th.hasSeenTheme() && th.THEMES.some((x) => x.locked && th.getUnlocked().indexOf(x.id) < 0)
+    };
+  },
+  bindRemoteMsg() {
     remoteMsg.refresh((list) => {
       const n = list.filter((m) => m.ts > store.getMsgRead()).length;
       if (n > 0 !== this.data.hasMsgs) this.setData({ hasMsgs: n > 0 });
     });
   },
-  loadHot(cat) {
-    cat = cat || this.data.hotCat || "all";
+  buildHot(cat) {
+    cat = cat || "all";
     let list;
     if (cat === "strategy") {
       list = dex.hotStrats(4).map((s) => {
@@ -362,7 +383,11 @@ Page({
         };
       });
     }
-    this.setData({ hotCat: cat, hot: list });
+    return list;
+  },
+  loadHot(cat) {
+    cat = cat || this.data.hotCat || "all";
+    this.setData({ hotCat: cat, hot: this.buildHot(cat) });
   },
   onHotCat(e) {
     const cat = e.currentTarget.dataset.cat;
@@ -398,15 +423,17 @@ Page({
       this.loadHot();
     }
     const now = new Date();
-    this.setData({
+    // 回首页的刷新合并为一次 setData（时钟文案 + 历史 + 最近 + 角标）
+    const merged = {
       hello: helloOf(now.getHours()) + "，冒险者！",
       clock: fmt.fmtClock(now),
       dateStr: fmt.fmtDateCn(now),
-      hist: store.getHist()
-    });
-    this.loadTopBadges();
-    this.setData({ recents: this.buildRecents() });
-    this.refreshThemeBadge();
+      hist: store.getHist(),
+      recents: this.buildRecents(),
+      ...this.buildBadges()
+    };
+    this.setData(merged);
+    this.bindRemoteMsg();
   },
   onSearchKw(e) {
     const kw = e.detail.value;
@@ -434,7 +461,8 @@ Page({
       .recipeSearch(kw)
       .slice(0, 3)
       .map((r) => ({ id: r.id, name: r.name, artId: r.artId }));
-    const fishingHits = fishUtil.searchAll(kw).slice(0, 3);
+    // 惰性 require：fishing 数据（20KB）仅搜索时需要，不进启动注入链
+    const fishingHits = require("../../utils/fishing").searchAll(kw).slice(0, 3);
     const guideHits = bossGuides.searchGuides(kw).slice(0, 3);
     this.setData({
       searchPanel: {

@@ -1,6 +1,7 @@
 const BT = require("../../utils/back-top-behavior");
 const dex = require("../../utils/dex");
 const store = require("../../utils/store");
+const ads = require("../../utils/ads");
 const { GUIDES: GUIDES, CATS: CATS } = require("../../data/bossGuides");
 const CAT_ORDER = ["场地", "战士", "射手", "法师", "召唤师", "盔甲", "饰品", "药水", "技巧"];
 const CLASS_CATS = ["战士", "射手", "法师", "召唤师"];
@@ -140,6 +141,10 @@ Page({
   },
   back() {
     wx.navigateBack();
+  },
+  onUnload() {
+    // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
+    ads.maybeShow("bossguide");
   },
   onShareAppMessage() {
     // 分享卡片：Boss 精灵图 + 攻略名（离屏 canvas 生成，失败回退截屏）

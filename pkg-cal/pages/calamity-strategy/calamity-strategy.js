@@ -3,6 +3,7 @@ const S = require("../../data/calamity-strategies")
 const cal = require("../../data/calamity-bosses")
 const BOSS_ICONS = require("../../data/calamity-icons")
 const ITEMS = require("../../data/calamity-items")
+const ads = require("../../../utils/ads")
 const ICONS = require("../../data/calamity-item-icons")
 
 const CLS_ORDER = [
@@ -128,15 +129,39 @@ Page({
     else if (this.data.mode === "index" || !this.data.b) wx.switchTab({ url: "/pages/home/home" })
     else wx.navigateTo({ url: "/pkg-cal/pages/calamity-boss/calamity-boss?id=" + this.data.b.id })
   },
+  onUnload() {
+    // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
+    ads.maybeShow("cal_strategy");
+  },
   onShareAppMessage () {
+    // 分享卡片：灾厄红主题，Boss 官方图标（离屏 canvas 生成，失败回退 Boss 原图/截屏）
+    const shareCard = require("../../../utils/share-card")
     const b = this.data.b
+    const icon = this.data.icon || ""
+    const title = (b ? b.n : "灾厄 Boss") + "深度攻略 · 开战前 5 分钟阅读"
+    const path = "/pkg-cal/pages/calamity-strategy/calamity-strategy?id=" + (b ? b.id : "")
     return {
-      title: (b ? b.n : "灾厄 Boss") + "深度攻略 · 开战前 5 分钟阅读",
-      path: "/pkg-cal/pages/calamity-strategy/calamity-strategy?id=" + (b ? b.id : "")
-    }
+      title: title,
+      path: path,
+      promise: shareCard.makeCard({
+        title: b ? b.n : "灾厄 Boss",
+        sub: "阶段机制 · 攻击全表 · 分职业配装",
+        icon: icon,
+        accent: "#E85555",
+        style: "calamity"
+      }).then((p) => {
+        const r = { title: title, path: path }
+        r.imageUrl = p || icon
+        return r
+      })
+    };
   },
   onShareTimeline () {
     const b = this.data.b
-    return { title: b ? b.n + "深度攻略 · 灾厄专区" : "灾厄 Boss 深度攻略" }
+    return {
+      title: b ? b.n + "深度攻略 · 灾厄专区" : "灾厄 Boss 深度攻略",
+      query: b ? "id=" + b.id : "",
+      imageUrl: this.data.icon || ""
+    }
   }
 })

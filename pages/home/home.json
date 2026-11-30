@@ -1,5 +1,6 @@
 {
   "navigationBarTitleText": "向导之书·泰拉瑞亚攻略百科",
+  "initialRenderingCache": "static",
   "usingComponents": {
     "pixel-icon": "/components/pixel-icon/pixel-icon",
     "poster": "/components/poster/poster",

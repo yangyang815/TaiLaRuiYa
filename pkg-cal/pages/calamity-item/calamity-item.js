@@ -116,7 +116,24 @@ Page({
     else wx.switchTab({ url: "/pages/home/home" })
   },
   onShareAppMessage () {
-    return { title: "灾厄物品图鉴 · " + cal.items.length + " 条官方译名速查", path: "/pkg-cal/pages/calamity-item/calamity-item" }
+    // 分享卡片：灾厄红主题纯文字卡（canvas 失败回退截屏）
+    const shareCard = require("../../../utils/share-card")
+    const title = "灾厄物品图鉴 · " + cal.items.length + " 条官方译名速查"
+    const path = "/pkg-cal/pages/calamity-item/calamity-item"
+    return {
+      title: title,
+      path: path,
+      promise: shareCard.makeCard({
+        title: "灾厄物品图鉴",
+        sub: cal.items.length + " 条官方译名 · 效果获取全收录",
+        accent: "#E85555",
+        style: "calamity"
+      }).then((p) => {
+        const r = { title: title, path: path }
+        if (p) r.imageUrl = p
+        return r
+      })
+    };
   },
   onShareTimeline () {
     return { title: "灾厄物品图鉴 · " + cal.items.length + " 条官方译名速查" }

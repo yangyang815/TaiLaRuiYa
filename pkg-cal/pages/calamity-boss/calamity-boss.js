@@ -2,6 +2,7 @@
 const cal = require("../../data/calamity-bosses")
 const BOSS_ICONS = require("../../data/calamity-icons")
 const ITEMS = require("../../data/calamity-items")
+const ads = require("../../../utils/ads")
 
 // 灾厄物品名 → id 索引（长度降序正则，对齐原版 dex.linkify 模式）：掉落文本里的物品名自动可点
 let _lk = null
@@ -95,6 +96,10 @@ Page({
     const pages = getCurrentPages()
     if (pages.length > 1) wx.navigateBack()
     else wx.switchTab({ url: "/pages/home/home" })
+  },
+  onUnload() {
+    // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
+    ads.maybeShow("cal_boss");
   },
   onShareAppMessage () {
     // 分享卡片：灾厄红主题，Boss 官方图标 + 速查名（离屏 canvas 生成，失败回退截屏）

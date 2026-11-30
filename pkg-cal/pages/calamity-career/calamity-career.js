@@ -167,11 +167,25 @@ Page({
     else wx.navigateTo({ url: "/pkg-cal/pages/calamity/calamity" })
   },
   onShareAppMessage () {
+    // 分享卡片：灾厄红主题纯文字卡（职业页无独立图标资源，canvas 失败回退截屏）
+    const shareCard = require("../../../utils/share-card")
     const c = C.classes.find((x) => x.id === this.data.cls)
+    const title = (c ? c.n : "灾厄") + "配装指南 · 全进度节点推荐"
+    const path = "/pkg-cal/pages/calamity-career/calamity-career?cls=" + this.data.cls
     return {
-      title: (c ? c.n : "灾厄") + "配装指南 · 全进度节点推荐",
-      path: "/pkg-cal/pages/calamity-career/calamity-career?cls=" + this.data.cls
-    }
+      title: title,
+      path: path,
+      promise: shareCard.makeCard({
+        title: c ? c.n + "配装指南" : "灾厄职业配装",
+        sub: "盔甲 · 武器 · 饰品 · 药水全节点推荐",
+        accent: "#E85555",
+        style: "calamity"
+      }).then((p) => {
+        const r = { title: title, path: path }
+        if (p) r.imageUrl = p
+        return r
+      })
+    };
   },
   onShareTimeline () {
     return { title: "灾厄职业配装指南 · 五职业全进度推荐" }

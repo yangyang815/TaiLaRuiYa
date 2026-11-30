@@ -3,6 +3,7 @@
 const cal = require("../../data/calamity-items")
 const ICONS = require("../../data/calamity-item-icons")
 const bosses = require("../../data/calamity-bosses")
+const ads = require("../../../utils/ads")
 const dex = require("../../../utils/dex")
 
 const CAT_NAME = {
@@ -167,15 +168,40 @@ Page({
     if (pages.length > 1) wx.navigateBack()
     else wx.navigateTo({ url: "/pkg-cal/pages/calamity-item/calamity-item" })
   },
+  onUnload() {
+    // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
+    ads.maybeShow("cal_item");
+  },
   onShareAppMessage () {
+    // 分享卡片：灾厄红主题，物品官方图标 + 条目名（离屏 canvas 生成，失败回退物品原图/截屏）
+    const shareCard = require("../../../utils/share-card")
     const e = this.data.e
+    const icon = this.data.icon || ""
+    const title = e ? e.n + " · 灾厄物品速查" : "灾厄物品图鉴"
+    const path = "/pkg-cal/pages/calamity-item-detail/calamity-item-detail?id=" + (e ? e.id : "")
     return {
-      title: e ? e.n + " · 灾厄物品速查" : "灾厄物品图鉴",
-      path: "/pkg-cal/pages/calamity-item-detail/calamity-item-detail?id=" + (e ? e.id : "")
-    }
+      title: title,
+      path: path,
+      promise: shareCard.makeCard({
+        title: e ? e.n : "灾厄物品图鉴",
+        sub: "效果详解 · 获取方式 · 灾厄物品速查",
+        icon: icon,
+        accent: "#E85555",
+        style: "calamity"
+      }).then((p) => {
+        const r = { title: title, path: path }
+        // canvas 卡片失败时兜底：分享 imageUrl 支持代码包路径，直接用物品原图保证有图
+        r.imageUrl = p || icon
+        return r
+      })
+    };
   },
   onShareTimeline () {
     const e = this.data.e
-    return { title: e ? e.n + " · 灾厄物品速查" : "灾厄物品图鉴" }
+    return {
+      title: e ? e.n + " · 灾厄物品速查" : "灾厄物品图鉴",
+      query: e ? "id=" + e.id : "",
+      imageUrl: this.data.icon || ""
+    }
   }
 })
