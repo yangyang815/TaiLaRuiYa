@@ -50,5 +50,6 @@
     <view class="end px" wx:if="{{shown >= rows.length && rows.length}}">— 已加载全部 {{shown}} 件 —</view>
   </view>
 
+  <ad wx:if="{{!isPro}}" unit-id="adunit-30a3f3cfcd45b289" ad-type="native" binderror="onAdError" />
   <view class="foot px">名称与效果取自灾厄官方汉化包 · 掉率对照官方 Wiki · ver {{ver}}</view>
 </view>

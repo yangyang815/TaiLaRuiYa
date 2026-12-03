@@ -88,6 +88,7 @@
       </view>
     </view>
 
+    <ad wx:if="{{!isPro}}" unit-id="adunit-30a3f3cfcd45b289" ad-type="native" binderror="onAdError" />
     <view class="pad-bottom" />
   </view>
 

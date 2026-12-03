@@ -102,6 +102,7 @@
     </view>
   </block>
 
+  <ad wx:if="{{!isPro}}" unit-id="adunit-30a3f3cfcd45b289" ad-type="native" binderror="onAdError" />
   <view class="foot px">数据对照灾厄中文维基核对 · 伤害为经典/专家两档</view>
   <view class="pad-bottom" />
 </view>
