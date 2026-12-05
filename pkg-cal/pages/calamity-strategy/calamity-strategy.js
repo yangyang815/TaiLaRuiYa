@@ -133,6 +133,9 @@ Page({
     // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
     ads.maybeShow("cal_strategy");
   },
+  onAdError(e) {
+    console.warn("[ad] 灾厄深度攻略 广告加载失败:", (e && e.detail && e.detail.errMsg) || e);
+  },
   onShareAppMessage () {
     // 分享卡片：灾厄红主题，Boss 官方图标（离屏 canvas 生成，失败回退 Boss 原图/截屏）
     const shareCard = require("../../../utils/share-card")

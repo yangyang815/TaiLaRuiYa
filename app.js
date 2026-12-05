@@ -3,9 +3,10 @@ const track=require("./utils/track");
 const pro=require("./utils/pro");
 // 云开发初始化：将 YOUR_CLOUD_ENV_ID 替换为云开发控制台顶栏的环境 ID
 if(wx.cloud){try{wx.cloud.init({env:"cloud1-d7g0njk142e43e907",traceUser:true})}catch(e){console.warn("[云开发] 初始化失败",e)}}
+const ads=require("./utils/ads");
 // 轻量使用统计：包装全局 Page，onShow 时按"路由+白名单参数"聚合计数（不含任何个人信息，详见 utils/track.js）
 const rawPage=Page;
-Page=function(cfg){try{const userLoad=cfg.onLoad;cfg.onLoad=function(opts){try{this._tkOpts=opts||null}catch(e){}if(userLoad)userLoad.apply(this,arguments)};const userShow=cfg.onShow;cfg.onShow=function(){try{track.track(this.route||this.__route__||"",this._tkOpts||null)}catch(e){}try{const v=pro.has("noads");if(this&&this.setData&&(!this.data||this.data.isPro!==v))this.setData({isPro:v})}catch(e2){}if(userShow)userShow.apply(this,arguments)}}catch(e){}return rawPage(cfg)};
+Page=function(cfg){try{const userLoad=cfg.onLoad;cfg.onLoad=function(opts){try{this._tkOpts=opts||null}catch(e){}if(userLoad)userLoad.apply(this,arguments)};const userShow=cfg.onShow;cfg.onShow=function(){try{track.track(this.route||this.__route__||"",this._tkOpts||null)}catch(e){}try{const v=pro.has("noads")&&!ads.debugForceVisible();if(this&&this.setData&&(!this.data||this.data.isPro!==v))this.setData({isPro:v})}catch(e2){}if(userShow)userShow.apply(this,arguments)}}catch(e){}return rawPage(cfg)};
 // 路由保护：栈深不足（如从分享卡片直达详情页后点返回）时 navigateBack 会报
 // "navigateBack with an invalid tabbar page" 且用户点击无响应。统一降级回首页 tab
 const rawNavigateBack = wx.navigateBack;

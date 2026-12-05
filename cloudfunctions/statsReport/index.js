@@ -52,6 +52,10 @@ const NAME = {
   'pkg-cal/pages/calamity/calamity': '灾厄专区首页',
   'pkg-cal/pages/calamity-list/calamity-list': '灾厄列表页',
   'pkg-cal/pages/calamity-boss/calamity-boss': '灾厄Boss速查',
+  'pkg-cal/pages/calamity-strategy/calamity-strategy': '灾厄深度攻略',
+  'pkg-cal/pages/calamity-career/calamity-career': '灾厄职业配装',
+  'pkg-cal/pages/calamity-item/calamity-item': '灾厄物品图鉴',
+  'pkg-cal/pages/calamity-item-detail/calamity-item-detail': '灾厄物品详情',
   'pkg-cal/pages/calamity-guide/calamity-guide': '灾厄机制FAQ'
 };
 function nameOf(route) { return NAME[route] || route; }
@@ -158,6 +162,29 @@ exports.main = async () => {
   const evKeys = Object.keys(events);
   if (evKeys.length) evKeys.forEach(k => L.push('  ' + k + ' — ' + events[k] + ' 次'));
   else L.push('  （暂无，track.event 打点后此处出数）');
+
+  // 启动耗时分布：perf_launch_N（N 档 × 300ms，0=0~300ms、1=300~600ms…9=2700ms 以上）
+  const perfPrefix = 'perf_launch_';
+  const perfRows = evKeys.filter(k => k.indexOf(perfPrefix) === 0)
+    .map(k => ({ n: parseInt(k.slice(perfPrefix.length), 10) || 0, c: events[k] }))
+    .sort((a, b) => a.n - b.n);
+  L.push('');
+  L.push('【启动耗时分布】（样本为用户真机冷启动到首页渲染完成）');
+  if (perfRows.length) {
+    let total = 0;
+    perfRows.forEach(r => total += r.c);
+    let acc = 0, p50 = null, p90 = null;
+    perfRows.forEach(r => {
+      acc += r.c;
+      const pct = acc * 100 / Math.max(1, total);
+      if (p50 === null && pct >= 50) p50 = r.n;
+      if (p90 === null && pct >= 90) p90 = r.n;
+    });
+    L.push('  样本 ' + total + ' 次');
+    perfRows.forEach(r => L.push('  ' + (r.n * 300) + '~' + ((r.n + 1) * 300) + 'ms: ' + r.c + ' 次（' + Math.round(r.c * 100 / Math.max(1, total)) + '%）'));
+    if (p50 !== null) L.push('  P50 ≈ ' + (p50 * 300) + '~' + ((p50 + 1) * 300) + 'ms（一半用户快于此）');
+    if (p90 !== null) L.push('  P90 ≈ ' + (p90 * 300) + '~' + ((p90 + 1) * 300) + 'ms（九成用户快于此）');
+  } else L.push('  （暂无 perf_launch 样本，需新版客户端积累数日）');
 
   return {
     ok: true,

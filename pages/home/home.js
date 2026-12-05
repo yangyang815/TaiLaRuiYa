@@ -4,6 +4,7 @@ const store = require("../../utils/store");
 const achv = require("../../utils/achievements");
 const remoteMsg = require("../../utils/remote-msg");
 const track = require("../../utils/track");
+const ads = require("../../utils/ads");
 const { startClock: startClock } = require("../../utils/clock");
 const bossGuides = require("../../data/bossGuides");
 const catSearch = require("../../utils/catalog-search");
@@ -632,7 +633,22 @@ Page({
     wx.switchTab({ url: "/pages/codex/codex" });
   },
   onWeeklyTap() {
-    if (this.data.weekly) dex.go(this.data.weekly.id, "boss");
+    // 激励视频强意愿场景：查看本周挑战 Boss 前展示（已购去广告用户直接跳过）
+    // 策略：完整观看才跳转；中途关闭视为放弃并提示；加载失败提示稍后再试（防断网绕过）
+    const go = () => {
+      if (this.data.weekly) dex.go(this.data.weekly.id, "boss");
+    };
+    try {
+      const pro = require("./pro");
+      if (pro.has("noads")) return go.call(this);
+    } catch (pe) {}
+    ads.rewarded().then((r) => {
+      if (r.ok) return go.call(this);
+      wx.showToast({
+        title: r.fail ? "视频加载失败，请稍后再试" : "看完视频即可查看深度打法",
+        icon: "none"
+      });
+    });
   },
   onGridTap(e) {
     const item = this.data.grid[e.currentTarget.dataset.index];
@@ -795,27 +811,42 @@ Page({
     return { title: "泰拉瑞亚1.4.5全物品图鉴与攻略 · 免费查" };
   },
   openPoster() {
-    const nMon = dex.ALL.filter((e) => e.type === "mon").length;
-    const nBoss = dex.ALL.filter((e) => e.type === "boss").length;
-    this.setData({
-      posterData: {
-        mode: "brand",
-        tag: "随身百科",
-        artId: "zenith",
-        color: "#FFD700",
-        title: "向导之书",
-        sub: "冒险者的随身百科",
-        features: [
-          ["物品图鉴", "统计中…"],
-          ["敌怪档案", nMon + " 收录"],
-          ["Boss 图鉴", nBoss + " 全录"],
-          ["合成配方", "统计中…"]
-        ],
-        desc: "查物品、看掉落、追合成路线，从开荒到毕业的全流程助手"
-      },
-      posterShow: true
+    // 激励视频强意愿场景：生成海报前展示（已购去广告用户直接跳过）
+    // 策略：完整观看才生成海报；中途关闭视为放弃并提示；加载失败提示稍后再试（防断网绕过）
+    const build = () => {
+      const nMon = dex.ALL.filter((e) => e.type === "mon").length;
+      const nBoss = dex.ALL.filter((e) => e.type === "boss").length;
+      this.setData({
+        posterData: {
+          mode: "brand",
+          tag: "随身百科",
+          artId: "zenith",
+          color: "#FFD700",
+          title: "向导之书",
+          sub: "冒险者的随身百科",
+          features: [
+            ["物品图鉴", "统计中…"],
+            ["敌怪档案", nMon + " 收录"],
+            ["Boss 图鉴", nBoss + " 全录"],
+            ["合成配方", "统计中…"]
+          ],
+          desc: "查物品、看掉落、追合成路线，从开荒到毕业的全流程助手"
+        },
+        posterShow: true
+      });
+      this._fillPosterCounts();
+    };
+    try {
+      const pro = require("./pro");
+      if (pro.has("noads")) return build.call(this);
+    } catch (pe) {}
+    ads.rewarded().then((r) => {
+      if (r.ok) return build.call(this);
+      wx.showToast({
+        title: r.fail ? "视频加载失败，请稍后再试" : "看完视频即可生成海报",
+        icon: "none"
+      });
     });
-    this._fillPosterCounts();
   },
   _fillPosterCounts() {
     const fbItem = dex.ALL.filter((e) => e.type === "item").length;

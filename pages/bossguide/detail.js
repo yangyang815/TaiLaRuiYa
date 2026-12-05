@@ -146,6 +146,9 @@ Page({
     // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
     ads.maybeShow("bossguide");
   },
+  onAdError(e) {
+    console.warn("[ad] Boss图文攻略 广告加载失败:", (e && e.detail && e.detail.errMsg) || e);
+  },
   onShareAppMessage() {
     // 分享卡片：Boss 精灵图 + 攻略名（离屏 canvas 生成，失败回退截屏）
     // 注意：promise resolve 的对象会整体替换分享内容，必须带全 title/path

@@ -10,6 +10,20 @@ let ad = null;
 let shown = 0;
 let lastShow = 0;
 
+// 调试辅助：开发版/体验版强制显示广告（用于检查广告位置与样式），正式版（release）恒为 false
+// 语义：即使购买了去广告权益，开发/体验环境也会按未购买状态渲染广告，方便运营自查
+let _dbgEnv = null;
+function debugForceVisible() {
+  if (_dbgEnv === null) {
+    try {
+      _dbgEnv = wx.getAccountInfoSync().miniProgram.envVersion !== "release";
+    } catch (e) {
+      _dbgEnv = false;
+    }
+  }
+  return _dbgEnv;
+}
+
 function getAd() {
   if (ad) return ad;
   if (!AD_UNIT_ID || !wx.createInterstitialAd) return null;
@@ -23,9 +37,10 @@ function getAd() {
 function maybeShow(scene) {
   try {
     // 去广告权益持有者跳过全部插屏（pro 模块有内存缓存，避免真读 storage）
+    // 开发/体验版例外：强制显示广告供运营自查位置
     try {
       const pro = require("./pro");
-      if (pro.has("noads")) return;
+      if (pro.has("noads") && !debugForceVisible()) return;
     } catch (pe) {}
     if (!AD_UNIT_ID) return;
     const now = Date.now();
@@ -51,4 +66,35 @@ function maybeShow(scene) {
   } catch (e) {}
 }
 
-module.exports = { maybeShow };
+// ---------- 激励视频（通用强意愿场景） ----------
+// 与主题解锁（utils/theme.js）共用同一激励视频位：微信对同一 adUnitId 返回同一实例，
+// onClose 各自挂载/卸载互不干扰
+const RV_ID = "adunit-a76baee37ea2f34c";
+let rv = null;
+// 返回 Promise<{ok:true} 完整观看 / {ok:false,skip:true} 中途关闭 / {ok:false,fail:true} 加载失败>
+function rewarded() {
+  return new Promise((resolve) => {
+    if (!wx.createRewardedVideoAd) return resolve({ ok: false, fail: true });
+    if (!rv) {
+      rv = wx.createRewardedVideoAd({ adUnitId: RV_ID });
+      rv.onError((err) => console.warn("[ads] 激励视频错误:", (err && err.errMsg) || err));
+    }
+    const onClose = (r) => {
+      rv.offClose(onClose);
+      if (r && (r.isEnded || r.isEnded === undefined)) resolve({ ok: true });
+      else resolve({ ok: false, skip: true });
+    };
+    rv.onClose(onClose);
+    rv.show().catch(() => {
+      // 首次 show 失败 → 重新拉取后再试一次
+      rv.load()
+        .then(() => rv.show())
+        .catch(() => {
+          rv.offClose(onClose);
+          resolve({ ok: false, fail: true });
+        });
+    });
+  });
+}
+
+module.exports = { maybeShow, debugForceVisible, rewarded };

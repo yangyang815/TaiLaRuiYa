@@ -117,6 +117,9 @@ Page({
     // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
     ads.maybeShow("strategy");
   },
+  onAdError(e) {
+    console.warn("[ad] 流程攻略 广告加载失败:", (e && e.detail && e.detail.errMsg) || e);
+  },
   onShareAppMessage() {
     const s = this.data.s;
     return {
