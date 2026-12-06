@@ -315,6 +315,19 @@ module.exports={
     { id:"effulgent_feather", n:"闪耀金羽", en:"Effulgent Feather", cat:"material", use:"用于合成：圣佑烬昭龙蛋", rare:"11", ob:"痴愚金龙掉落 25-30 个（专家 30-35，100%）；自然生成的癫狂龙裔掉落 5-7 个（100%）", tip:"流动着蓬松的金色能量" },
     { id:"nightmare_fuel", n:"梦魇魔能", en:"Nightmare Fuel", cat:"material", use:"用于合成：化神魂精", rare:"14", ob:"神明吞噬者后南瓜月敌怪掉落：地狱犬/胡闹鬼 50% 掉 1-2、无头骑士 3-5、哀木 5-10、南瓜王 10-20（100%）", tip:"会搅乱你的心智" },
     { id:"endothermic_energy", n:"恒温能量", en:"Endothermic Energy", cat:"material", use:"用于合成：化神魂精", rare:"14", ob:"神明吞噬者后霜月敌怪掉落：胡桃夹士/精灵直升机/雪花怪 50% 掉 1、坎卜斯/雪兽/礼物宝箱怪 50% 掉 1-2、常绿尖叫怪 3-5、圣诞坦克 5-10、冰雪女王 10-20（100%）", tip:"它的极寒能够吸收周围的生命" },
-    { id:"darksun_fragment", n:"日蚀之阴碎片", en:"Darksun Fragment", cat:"material", use:"用于合成：化神魂精", rare:"14", ob:"神明吞噬者后日食敌怪掉落：水月怪等 10% 掉 1、死神/吸血鬼 50% 掉 1、眼怪 1-2、钉头 3-5、蛾怪 20-30（100%）", tip:"曜日与皎月，两种相斥天体的能量聚合进这一块晶体中" }
+    { id:"darksun_fragment", n:"日蚀之阴碎片", en:"Darksun Fragment", cat:"material", use:"用于合成：化神魂精", rare:"14", ob:"神明吞噬者后日食敌怪掉落：水月怪等 10% 掉 1、死神/吸血鬼 50% 掉 1、眼怪 1-2、钉头 3-5、蛾怪 20-30（100%）", tip:"曜日与皎月，两种相斥天体的能量聚合进这一块晶体中" },
+    { id:"yharon_soul_fragment", n:"龙魂碎片", en:"Yharon Soul Fragment", cat:"material", stg:"ml", boss:"cal_yharon", rate:"35-40（100%）", rare:"15", ob:"击败「犽戎」掉落 35-40（100%）", use:"用于合成：圣金源矿", tip:"巨龙的金源魄碎片" },
+    { id:"exo_prism", n:"星流棱晶", en:"Exo Prism", cat:"material", stg:"ml", boss:"cal_exo_mechs", rate:"25-30（100%）", rare:"18", ob:"击败「星流巨械」掉落 25-30（100%）", use:"用于合成：魔影锭", tip:"分形能量在其表面闪烁" },
+    { id:"divine_geode", n:"神圣晶石", en:"Divine Geode", cat:"material", stg:"ml", boss:"cal_providence", rate:"50-60（100%）", rare:"12", ob:"击败「亵渎天神」掉落 50-60（100%）", tip:"蕴藏着神圣能量的晶石" },
+    { id:"ruinous_soul", n:"毁灭之灵", en:"Ruinous Soul", cat:"material", stg:"ml", boss:"cal_polterghast", rate:"20-25（100%）", rare:"13", ob:"击败「噬魂幽花」掉落 20-25（100%）", tip:"来自遥远过去的碎片" },
+    { id:"infected_armor_plating", n:"瘟疫装甲镀层", en:"Infected Armor Plating", cat:"material", stg:"hm", boss:"cal_pbg", rate:"30-40（100%）", rare:"8", ob:"击败「瘟疫使者歌莉娅」掉落 30-40（100%）" },
+    { id:"bloodflare_core", n:"血炎晶核", en:"Bloodflare Core", cat:"material", stg:"ml", boss:"cal_ravager", rate:"亵渎天神后掉落", rare:"12", ob:"击败「毁灭魔像」掉落：亵渎天神前为血肉晶簇，亵渎天神后改掉血炎晶核", use:"装备效果：防御损伤恢复时会治疗你，每恢复 1 点防御便恢复 1 点生命值；受到伤害时会将至少一半的防御转化为防御损", tip:"防御损伤恢复时会治疗你，每恢复 1 点防御便恢复 1 点生命值；受到伤害时会将至少一半的防御转化为防御损" },
+    { id:"corroded_fossil", n:"酸腐化石", en:"Corroded Fossil", cat:"material", stg:"hm", rate:"", rare:"5", ob:"酸雨 T2 阶段敌怪（高口蟹/直角石/硫海爬虫/三叶虫）掉落；酸木树摇晃与热泉宝箱也可获得", tip:"它非常坚固" },
+    { id:"aerialite_ore", n:"天蓝矿", en:"Aerialite Ore", cat:"material", stg:"pre", boss:"cal_hive_mind", rate:"", rare:"3", ob:"腐巢意志/血肉宿主击败后于太空浮空岛生成，梦魇镐/死亡使者镐开采；天蓝史莱姆等敌怪也掉落", use:"用于合成：天蓝锭（3 矿 @ 熔炉）" },
+    { id:"uelibloom_ore", n:"龙蒿矿", en:"Uelibloom Ore", cat:"material", stg:"ml", boss:"cal_providence", rate:"", rare:"12", ob:"亵渎天神击败后于地下丛林与洞穴的泥巴层生成，夜明锭镐开采", use:"用于合成：龙蒿锭（4 矿 @ 精金/钛金熔炉）" },
+    { id:"auric_ore", n:"圣金源矿", en:"Auric Ore", cat:"material", stg:"ml", boss:"cal_yharon", rate:"", rare:"15", ob:"犽戎击败后于洞穴层生成，繁花镐开采；龙魂碎片也可直接合成", use:"用于合成：圣金源锭（50 矿 + 1 龙魂碎片 @ 精金/钛金熔炉，一次 5 锭）" },
+    { id:"demonite_bar", n:"魔矿锭", en:"Demonite Bar", cat:"material", stg:"pre", boss:"cal_hive_mind", rate:"10-15 锭（100%）", rare:"1", ob:"击败「腐巢意志」掉落 10-15 锭（100%）；或 3 魔矿 @ 熔炉合成", use:"用于合成：暗影系装备与灾厄腐化装备" },
+    { id:"crimtane_bar", n:"猩红矿锭", en:"Crimtane Bar", cat:"material", stg:"pre", boss:"cal_perforators", rate:"10-15 锭（100%）", rare:"1", ob:"击败「血肉宿主」掉落 10-15 锭（100%）；或 3 猩红矿 @ 熔炉合成", use:"用于合成：猩红系装备与灾厄血腥装备" },
+    { id:"pristine_fury", n:"纯元怒焰", en:"Pristine Fury", cat:"weapon", cls:"ranged", stg:"ml", boss:"cal_providence", rate:"10%", rare:"12", dmg:"60", use:"15", purpose:"伤害不算突出，但机制有特色，特定场合能发挥作用。", kb:"5", ob:"击败「亵渎天神」掉落（10%）", tip:"发射一股猛烈的、造成圣炎减益的螺旋烈焰，爆裂成一阵烟雾；右键散布易燃圣晶粉尘" }
   ]
 }

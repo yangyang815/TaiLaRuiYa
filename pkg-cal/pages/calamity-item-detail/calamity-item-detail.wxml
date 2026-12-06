@@ -74,6 +74,7 @@
       </view>
     </block>
 
+    <ad wx:if="{{e && !isPro}}" unit-id="adunit-30a3f3cfcd45b289" ad-type="native" binderror="onAdError" />
     <view class="foot px">名称与效果为灾厄官方汉化原文 · 数据对照官方 Wiki 核对 · 如有出入欢迎反馈</view>
     <view class="pad-bottom" />
   </view>

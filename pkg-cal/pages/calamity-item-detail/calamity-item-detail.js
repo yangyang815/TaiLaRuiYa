@@ -17,6 +17,8 @@ const CLS_NAME = {
 const STG_NAME = { pre: "困难模式前", hm: "困难模式", ml: "月亮领主后" }
 
 // 灾厄物品名索引（对齐 Boss 页 linkify 模式）：获取方式文本里的灾厄物品名可点
+// EXTRA_DEX：文本写法与图鉴条目名不一致的别名 → 原版 dex id（如药水配方里的"水瓶"= 瓶装水）
+const EXTRA_DEX = { "水瓶": "bottled_water" }
 let _lk = null
 function calLinkIndex () {
   if (_lk) return _lk
@@ -24,6 +26,9 @@ function calLinkIndex () {
   const map = {}
   cal.items.forEach((i) => {
     if (i.n && i.n.length >= 2 && !map[i.n]) { map[i.n] = i.id; names.push(i.n) }
+  })
+  Object.keys(EXTRA_DEX).forEach((k) => {
+    if (dex.byId[EXTRA_DEX[k]] && !map[k]) { map[k] = ""; names.push(k) }
   })
   names.sort((a, b) => b.length - a.length)
   const re = new RegExp(
@@ -43,7 +48,10 @@ function calLinkify (text) {
   let m
   while ((m = lk.re.exec(s)) !== null) {
     if (m.index > last) out.push({ s: s.slice(last, m.index) })
-    out.push({ s: m[0], cal: lk.map[m[0]] })
+    const calId = lk.map[m[0]]
+    if (calId) out.push({ s: m[0], cal: calId })
+    else if (EXTRA_DEX[m[0]] && dex.byId[EXTRA_DEX[m[0]]]) out.push({ s: m[0], dex: EXTRA_DEX[m[0]] })
+    else out.push({ s: m[0] })
     last = m.index + m[0].length
   }
   if (last < s.length) out.push({ s: s.slice(last) })
@@ -171,6 +179,9 @@ Page({
   onUnload() {
     // 内容消费完成返回 → 插屏时机（频控见 utils/ads.js）
     ads.maybeShow("cal_item");
+  },
+  onAdError(e) {
+    console.warn("[ad] 灾厄物品详情 广告加载失败:", (e && e.detail && e.detail.errMsg) || e);
   },
   onShareAppMessage () {
     // 分享卡片：灾厄红主题，物品官方图标 + 条目名（离屏 canvas 生成，失败回退物品原图/截屏）

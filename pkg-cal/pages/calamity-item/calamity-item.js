@@ -101,9 +101,6 @@ Page({
     this.setData({ kw: "" })
     this.build()
   },
-  onAdError(e) {
-    console.warn("[ad] 灾厄物品图鉴 广告加载失败:", (e && e.detail && e.detail.errMsg) || e);
-  },
   onReachBottom () {
     const rows = this._rows || []
     if (this.data.shown >= rows.length) return
