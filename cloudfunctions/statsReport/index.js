@@ -99,6 +99,28 @@ exports.main = async () => {
   let totalPV = 0;
 
   docs.forEach(doc => {
+    // v2 新格式：每日一条 { _id: 日期, counts: { 聚合键: 次数 } }
+    if (doc.counts && typeof doc.counts === 'object') {
+      const d = doc._id || doc.d || '?';
+      Object.keys(doc.counts).forEach(k => {
+        const n = Math.max(0, Math.floor(Number(doc.counts[k]) || 0));
+        if (!n) return;
+        totalPV += n;
+        days[d] = (days[d] || 0) + n;
+        const p = parseKey(k);
+        if (!p) return;
+        if (p.kind === 'ev') { events[p.name] = (events[p.name] || 0) + n; return; }
+        routes[p.route] = (routes[p.route] || 0) + n;
+        if (p.route.indexOf('pkg-cal') >= 0) cal[p.route] = (cal[p.route] || 0) + n;
+        const id = p.params.id, type = p.params.type;
+        if (id && type) {
+          const ck = type + '|' + id;
+          content[ck] = (content[ck] || 0) + n;
+        }
+      });
+      return;
+    }
+    // v1 旧格式：每键一条 { d, k, n }（历史数据保留）
     const n = Math.max(0, Math.floor(Number(doc.n) || 0));
     if (!n) return;
     totalPV += n;
