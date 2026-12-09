@@ -42,6 +42,10 @@
         "type": "folder"
       },
       {
+        "value": "outputs",
+        "type": "folder"
+      },
+      {
         "value": ".workbuddy",
         "type": "folder"
       },

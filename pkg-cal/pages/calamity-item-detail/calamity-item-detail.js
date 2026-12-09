@@ -71,6 +71,26 @@ function buildObLinks (text) {
   return out
 }
 
+// 相关推荐：新用户承接——推进下一站 / 职业配装 / 同阶段同类物品（让工具全貌被看见）
+function buildRecs (e, boss) {
+  const recs = []
+  if (!e) return recs
+  if (boss && boss.nextId) {
+    recs.push({ title: "推进下一站：" + boss.nextText, sub: "推进顺序的下一个灾厄 Boss", url: "/pkg-cal/pages/calamity-boss/calamity-boss?id=" + boss.nextId })
+  }
+  if (e.cls && CLS_NAME[e.cls]) {
+    recs.push({ title: CLS_NAME[e.cls] + "配装指南", sub: "全进度节点装备推荐", url: "/pkg-cal/pages/calamity-career/calamity-career?cls=" + e.cls })
+  }
+  const same = cal.items.filter(x => x.cat === e.cat && x.stg === e.stg && x.id !== e.id)
+  const seed = String(e.id).split("").reduce((s, c) => s + c.charCodeAt(0), 0)
+  for (let i = 0; i < same.length && recs.length < 4; i++) {
+    const pick = same[(seed + i * 7) % same.length]
+    if (recs.some(r => r.url.indexOf("id=" + pick.id) >= 0)) continue
+    recs.push({ title: pick.n, sub: (CAT_NAME[pick.cat] || "物品") + " · " + (STG_NAME[pick.stg] || ""), url: "/pkg-cal/pages/calamity-item-detail/calamity-item-detail?id=" + pick.id })
+  }
+  return recs
+}
+
 Page({
   data: {
     statusBarHeight: 20,
@@ -151,9 +171,14 @@ Page({
       stats: stats,
       obText: obText,
       obLinks: obLinks,
-      usageText: usageText
+      usageText: usageText,
+      recs: buildRecs(e, boss)
     })
     if (e) wx.setNavigationBarTitle({ title: "灾厄图鉴 · " + e.n })
+  },
+  onRecTap (e) {
+    const url = e.currentTarget.dataset.url
+    if (url) wx.navigateTo({ url })
   },
   onLinkTap (e) {
     const d = e.currentTarget.dataset

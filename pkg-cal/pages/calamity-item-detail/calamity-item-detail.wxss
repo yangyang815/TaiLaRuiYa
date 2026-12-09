@@ -91,3 +91,8 @@
 /* 未找到 */
 .miss { margin: 30rpx 0; padding: 30rpx; text-align: center; }
 .miss-t { font-size: 26rpx; color: var(--text-faint); }
+
+/* 相关推荐卡片（新用户承接） */
+.rec { display: flex; align-items: center; gap: 12px; margin-bottom: 12rpx; padding: 22rpx 26rpx; }
+.rec-t { display: block; font-size: 28rpx; }
+.rec-s { display: block; font-size: 22rpx; opacity: 0.72; margin-top: 4rpx; }

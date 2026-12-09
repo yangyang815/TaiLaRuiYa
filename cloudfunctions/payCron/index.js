@@ -16,6 +16,8 @@ const PRODUCTS = {
 };
 // 订阅消息模板：版本更新通知（notices.tmplId 优先，其次此常量）
 const TMPL_ID = "sbRiWraUh5_03e7WVB10Jfhr5ZPgB1P059n0RK6Vq6U";
+// 每周挑战召回：原版 Boss 名单（scripts/dump-weekly-bosses.js 生成，与客户端 weeklyChallenge 同步）
+const WEEKLY = require("./weekly-bosses.json");
 function httpsGetJson(url) {
   return new Promise((resolve, reject) => {
     https.get(url, (res) => {
@@ -156,6 +158,12 @@ async function runBroadcast(token) {
 }
 
 exports.main = async () => {
+  // 任务⓪：每周一上午自动推送「本周挑战」（召回节拍，不依赖支付环境变量，详见 maybeWeeklyPush）
+  try {
+    const wk = await maybeWeeklyPush();
+    if (wk && wk.pushed) console.log("[payCron] 本周挑战已推送:", wk.boss);
+  } catch (we) { console.warn("[payCron] weekly 推送异常:", we.message); }
+
   if (!OFFER_ID || !APP_KEY || !APP_SECRET) {
     console.log("[payCron] 环境变量未配置，跳过兜底查单");
     return { ok: true, skip: true };
@@ -210,3 +218,28 @@ exports.main = async () => {
     return { ok: false, err: e.message };
   }
 };
+
+// 每周一上午自动推送「本周挑战」订阅消息（召回钩子）
+// 规则：北京时间周一 08:00 起的首个执行窗口推送一次；以 notices 集合的 weekly_push 标记文档防重
+// 通知复用版本更新模板与广播链路（sent:false → 本轮/下轮 runBroadcast 推送）；跳转目标=挑战 Boss 详情页
+async function maybeWeeklyPush() {
+  const now = Date.now() + 8 * 3600e3; // 东八区
+  const bj = new Date(now);
+  const dow = bj.getUTCDay();
+  const hour = bj.getUTCHours();
+  if (dow !== 1 || hour < 8) return { skip: "not-monday-morning" };
+  const mondayKey = new Date(now - ((dow + 6) % 7) * 864e5).toISOString().slice(0, 10);
+  const flag = await db.collection("notices").where({ type: "weekly_push", week: mondayKey }).count();
+  if (flag.total > 0) return { skip: "already", week: mondayKey };
+  const weekNum = Math.floor(mondayKey ? new Date(now - ((dow + 6) % 7) * 864e5).getTime() / (7 * 864e5) : 0);
+  const boss = WEEKLY[Math.abs(weekNum) % WEEKLY.length];
+  const thing2 = ("本周挑战：" + boss.n).slice(0, 18);
+  await db.collection("notices").add({ data: {
+    type: "broadcast", tmplId: TMPL_ID,
+    page: "pages/detail/detail?type=boss&id=" + boss.id,
+    fields: { thing2: thing2, character_string1: "每周挑战" },
+    sent: false, createdAt: Date.now()
+  } });
+  await db.collection("notices").add({ data: { type: "weekly_push", week: mondayKey, createdAt: Date.now(), sent: true } });
+  return { pushed: true, boss: boss.n };
+}

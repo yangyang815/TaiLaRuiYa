@@ -137,7 +137,18 @@ Page({
     const added = store.toggleDefeated(this.data.id);
     this.setData({ defeated: added });
     wx.vibrateShort({ type: "medium" });
-    wx.showToast({ title: added ? "已标记击败！" : "已取消击败标记", icon: "none" });
+    if (added) {
+      // 击败正反馈：进度计数 + 下一站引导（让积累被看见）
+      let tip = "已标记击败！";
+      try {
+        const done = Object.keys(store.getDefeated()).length;
+        const total = Object.keys(GUIDES).length;
+        tip = "已击败 " + done + "/" + total + (this.data.nextName ? "，下一站：" + this.data.nextName : "");
+      } catch (e) {}
+      wx.showToast({ title: tip, icon: "none", duration: 2400 });
+    } else {
+      wx.showToast({ title: "已取消击败标记", icon: "none" });
+    }
   },
   back() {
     wx.navigateBack();
