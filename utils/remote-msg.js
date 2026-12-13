@@ -35,6 +35,7 @@ function normalize(list, src) {
 // currentList 结果缓存：home 每次 onShow 都会算 unreadCount（真读 storage + 全量 merged 排序），
 // We 分析实测为启动/跳页高频读点。消息列表极少变化，每会话缓存一份，refresh 落库时重建。
 let _cur = null;
+let _fetchAt = null; // 会话级缓存：We 分析实测启动期 FETCH_AT 被真读 7 次，改为每会话只读一次
 function currentList() {
   if (_cur) return _cur;
   let out = null;
@@ -51,13 +52,17 @@ function unreadCount(lastReadTs) {
   return currentList().filter((m) => m.ts > (lastReadTs || 0)).length;
 }
 function refresh(onUpdate, force) {
-  try {
-    const at = Number(wx.getStorageSync(FETCH_AT)) || 0;
-    if (!force && at && Date.now() - at < FETCH_GAP) {
-      onUpdate && onUpdate(currentList());
-      return;
+  if (_fetchAt === null) {
+    try {
+      _fetchAt = Number(wx.getStorageSync(FETCH_AT)) || 0;
+    } catch (e) {
+      _fetchAt = 0;
     }
-  } catch (e) {}
+  }
+  if (!force && _fetchAt && Date.now() - _fetchAt < FETCH_GAP) {
+    onUpdate && onUpdate(currentList());
+    return;
+  }
   let settled = false;
   const settle = (list) => {
     if (settled) return;
@@ -65,8 +70,9 @@ function refresh(onUpdate, force) {
     try {
       wx.setStorageSync(CACHE_KEY, { ts: Date.now(), list: list });
     } catch (e) {}
+    _fetchAt = Date.now();
     try {
-      wx.setStorageSync(FETCH_AT, Date.now());
+      wx.setStorageSync(FETCH_AT, _fetchAt);
     } catch (e) {}
     _cur = merged(list, "remote");
     onUpdate && onUpdate(_cur);

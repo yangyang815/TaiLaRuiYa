@@ -36,7 +36,8 @@ Page({
     fav: false
   },
   onUnload() {
-    ads.maybeShow("detail");
+    // 插屏不依赖页面实例，延后一帧执行，让 onUnload 本身零同步耗时（We 分析实测 67ms）
+    setTimeout(() => ads.maybeShow("detail"), 0);
   },
   onLoad(opts) {
     const app = getApp();
@@ -51,7 +52,6 @@ Page({
       setTimeout(() => wx.navigateBack(), 600);
       return;
     }
-    store.pushRecent(e.id, e.type);
     const r = e.raw;
     const ashes = [];
     if (e.type === "boss") {
@@ -65,20 +65,10 @@ Page({
         });
       }
     }
-    const relStrats = dex.strats
-      .filter(
-        (s) =>
-          s.related.some((x) => x.id === e.id) ||
-          (e.type === "boss" && /boss/i.test(s.cat)) ||
-          (e.type === "item" && s.cat === "class" && s.cover === r.art)
-      )
-      .slice(0, 3)
-      .map((s) => ({ id: s.id, title: s.title, time: s.time }));
     const obtainText =
       e.type === "seed"
         ? '创建世界时在"种子"栏输入代码（区分大小写）'
         : r.obtain || r.spawn || r.biome || "";
-    const obtainLinks = dex.linkify(obtainText, e.id);
     this.setData({
       e: {
         id: e.id,
@@ -139,41 +129,57 @@ Page({
                     ["钱币", r.coins || "-"]
                   ]
               : dex.itemBaseStats(r)),
-      drops: (r.drops || []).map((d) => ({ id: d.id || "", name: d.name, rate: d.rate })),
-      phases: (r.phases || []).map((p) => ({ name: p.name, desc: p.desc })),
-      mechanics: r.mechanics || [],
-      exclusives: (r.exclusives || []).map((x) => ({ name: x.name, note: x.note })),
-      strategy: e.type === "seed" ? r.tips || [] : r.strategy || (r.tip ? [r.tip] : []),
-      obtainLinks: obtainLinks,
-      hasLnk: obtainLinks.some((s) => s.ref),
       ashes: ashes,
-      relStrats: relStrats,
-      hasRecipe: !!dex.R.byId[e.id],
-      hasAcq: e.type === "item" && acq.has(e.id),
-      hasGuide: e.type === "boss" && !!GUIDES[e.id],
       fav: store.isFav(e.id),
       defeated: e.type === "boss" ? store.isDefeated(e.id) : false
     });
     wx.setNavigationBarTitle &&
       wx.setNavigationBarTitle({ title: "泰拉瑞亚" + e.name + "·攻略与获取" });
-    if (!this._extTried) {
-      this._extTried = true;
-      const cs = require("../../utils/catalog-search");
-      cs.load()
-        .then((rows) => {
-          if (rows && rows.length) {
-            dex.extendLinks(rows.map((r) => [r.n, "cat:" + r.f]));
-            const cur = this.data.e;
-            if (cur && cur.obtain === obtainText) {
-              const nl = dex.linkify(obtainText, e.id);
-              this.setData({
-                e: Object.assign({}, cur, { obtainLinks: nl, hasLnk: nl.some((s) => s.ref) })
-              });
+    // 第二批：文本链接化/掉落/攻略等重计算延后一帧，不阻塞首屏渲染（We 分析实测 onLoad 长任务 81ms）
+    setTimeout(() => {
+      store.pushRecent(e.id, e.type);
+      const obtainLinks = dex.linkify(obtainText, e.id);
+      const relStrats = dex.strats
+        .filter(
+          (s) =>
+            s.related.some((x) => x.id === e.id) ||
+            (e.type === "boss" && /boss/i.test(s.cat)) ||
+            (e.type === "item" && s.cat === "class" && s.cover === r.art)
+        )
+        .slice(0, 3)
+        .map((s) => ({ id: s.id, title: s.title, time: s.time }));
+      this.setData({
+        drops: (r.drops || []).map((d) => ({ id: d.id || "", name: d.name, rate: d.rate })),
+        phases: (r.phases || []).map((p) => ({ name: p.name, desc: p.desc })),
+        mechanics: r.mechanics || [],
+        exclusives: (r.exclusives || []).map((x) => ({ name: x.name, note: x.note })),
+        strategy: e.type === "seed" ? r.tips || [] : r.strategy || (r.tip ? [r.tip] : []),
+        obtainLinks: obtainLinks,
+        hasLnk: obtainLinks.some((s) => s.ref),
+        relStrats: relStrats,
+        hasRecipe: !!dex.R.byId[e.id],
+        hasAcq: e.type === "item" && acq.has(e.id),
+        hasGuide: e.type === "boss" && !!GUIDES[e.id]
+      });
+      if (!this._extTried) {
+        this._extTried = true;
+        const cs = require("../../utils/catalog-search");
+        cs.load()
+          .then((rows) => {
+            if (rows && rows.length) {
+              dex.extendLinks(rows.map((row) => [row.n, "cat:" + row.f]));
+              const cur = this.data.e;
+              if (cur && cur.obtain === obtainText) {
+                const nl = dex.linkify(obtainText, e.id);
+                this.setData({
+                  e: Object.assign({}, cur, { obtainLinks: nl, hasLnk: nl.some((s) => s.ref) })
+                });
+              }
             }
-          }
-        })
-        .catch(() => {});
-    }
+          })
+          .catch(() => {});
+      }
+    }, 0);
   },
   goGuide() {
     wx.navigateTo({ url: "/pages/bossguide/detail?id=" + this.data.e.id });
