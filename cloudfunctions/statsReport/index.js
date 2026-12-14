@@ -56,7 +56,8 @@ const NAME = {
   'pkg-cal/pages/calamity-career/calamity-career': '灾厄职业配装',
   'pkg-cal/pages/calamity-item/calamity-item': '灾厄物品图鉴',
   'pkg-cal/pages/calamity-item-detail/calamity-item-detail': '灾厄物品详情',
-  'pkg-cal/pages/calamity-guide/calamity-guide': '灾厄机制FAQ'
+  'pkg-cal/pages/calamity-guide/calamity-guide': '灾厄机制FAQ',
+  'pkg-cal/pages/calamity-npcs/calamity-npcs': '灾厄NPC图鉴'
 };
 function nameOf(route) { return NAME[route] || route; }
 

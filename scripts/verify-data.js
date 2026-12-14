@@ -302,7 +302,7 @@ try {
   const badNext = cal.bosses.filter(b => b.nextId && !ids.includes(b.nextId))
   if (badNext.length) fail('灾厄 nextId 指向不存在的 Boss: ' + badNext.map(b => b.id).join(', '))
   else ok('灾厄下一站链路有效')
-  if (calMech.guides.length !== 10) fail('灾厄机制应为 10 篇，实际 ' + calMech.guides.length)
+  if (calMech.guides.length !== 11) fail('灾厄机制应为 11 篇，实际 ' + calMech.guides.length)
   else if (calMech.faq.length < 6) fail('灾厄 FAQ 不足 6 条')
   else {
     const mechIds = calMech.guides.map(g => g.id)
@@ -310,7 +310,14 @@ try {
     const mechBad = calMech.guides.filter(g => !g.id || !g.n || !Array.isArray(g.paras) || !g.paras.length || g.paras.some(p => /\[\[|\{\{物品链接|\{\{n2/.test(p)))
     if (mechDup.length) fail('灾厄机制 id 重复: ' + mechDup.join(', '))
     else if (mechBad.length) fail('灾厄机制字段异常: ' + mechBad.map(g => g.id || g.n).join(', '))
-    else ok('灾厄机制 10 篇 + FAQ ' + calMech.faq.length + ' 条')
+    else ok('灾厄机制 11 篇 + FAQ ' + calMech.faq.length + ' 条')
+  }
+  const calNpcs = require('../pkg-cal/data/calamity-npcs')
+  if (calNpcs.npcs.length !== 5) fail('灾厄 NPC 应为 5 位，实际 ' + calNpcs.npcs.length)
+  else {
+    const badNpc = calNpcs.npcs.filter(x => !x.id || !x.n || !x.en || !x.role || !x.moveIn || !Array.isArray(x.feat) || !x.feat.length || !Array.isArray(x.shop) || x.shop.some(s => !s.n || !s.p))
+    if (badNpc.length) fail('灾厄 NPC 字段异常: ' + badNpc.map(x => x.id).join(', '))
+    else ok('灾厄 NPC 图鉴 5 位 · 货单 ' + calNpcs.npcs.reduce((a, x) => a + x.shop.length, 0) + ' 行')
   }
 
   // 物品图鉴（批次1：Boss 掉落武器/饰品/药水/召唤物）

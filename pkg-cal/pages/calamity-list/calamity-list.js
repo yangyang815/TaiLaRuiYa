@@ -104,6 +104,8 @@ Page({
       wx.navigateTo({ url: "/pkg-cal/pages/calamity-strategy/calamity-strategy" })
     } else if (type === "guide") {
       wx.navigateTo({ url: "/pkg-cal/pages/calamity-guide/calamity-guide" })
+    } else if (type === "npcs") {
+      wx.navigateTo({ url: "/pkg-cal/pages/calamity-npcs/calamity-npcs" })
     } else {
       wx.navigateTo({ url: "/pkg-cal/pages/calamity-list/calamity-list?type=" + type })
     }

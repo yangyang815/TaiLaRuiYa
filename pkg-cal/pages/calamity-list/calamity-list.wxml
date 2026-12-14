@@ -88,5 +88,14 @@
     <text class="x-arrow">›</text>
   </view>
 
+  <view class="x-card tappable" bindtap="onMinor" data-type="npcs" aria-label="灾厄 NPC 图鉴">
+    <text class="x-ico">👥</text>
+    <view class="x-col">
+      <text class="x-t">灾厄 NPC 图鉴</text>
+      <text class="x-s">海王 · 可疑猪贩 · 强盗 · 大法师 · 硫火女巫</text>
+    </view>
+    <text class="x-arrow">›</text>
+  </view>
+
   <view class="foot px">内容对照官方 Wiki 核对 · 中文名为社区通用译名</view>
 </view>

@@ -33,6 +33,9 @@ Page({
   onCareer () {
     wx.navigateTo({ url: "/pkg-cal/pages/calamity-career/calamity-career" })
   },
+  onNpcs () {
+    wx.navigateTo({ url: "/pkg-cal/pages/calamity-npcs/calamity-npcs" })
+  },
   back () {
     const pages = getCurrentPages()
     if (pages.length > 1) wx.navigateBack()
