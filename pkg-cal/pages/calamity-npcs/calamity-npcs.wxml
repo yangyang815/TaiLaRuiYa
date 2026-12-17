@@ -1,4 +1,4 @@
-<view class="page-root {{themeClass}} npc-root">
+<view class="page-root {{themeClass}} cal-root npc-root">
 
   <view class="nav" style="padding-top:{{statusBarHeight}}px;padding-right:{{capsuleRight}}px;">
     <view class="back tappable" bindtap="back">‹</view>
@@ -6,46 +6,79 @@
     <view class="nav-ph" />
   </view>
 
-  <view class="body">
     <view class="intro card">{{intro}}</view>
 
-    <block wx:for="{{npcs}}" wx:for-item="npc" wx:key="id">
-      <view class="npc-head">
-        <text class="npc-ico">{{npc.ico}}</text>
-        <view class="npc-headcol flex-1">
-          <text class="npc-t">{{npc.n}}<text class="npc-en px">  {{npc.en}}</text></text>
-          <text class="npc-role">{{npc.role}}</text>
+    <!-- 名册：对齐原版图鉴列表样式，点击弹出半屏详情 -->
+    <view class="sec-title"><view class="diamond" /><text class="sec-t">NPC 名册</text></view>
+
+    <view class="npc-item card tappable" wx:for="{{npcs}}" wx:key="id" bindtap="onNpc" data-id="{{item.id}}" aria-label="{{item.n}}">
+      <view class="n-art" style="box-shadow: 0 0 16rpx {{item.glow}}55;"><text class="n-ico">{{item.ico}}</text></view>
+      <view class="col flex-1">
+        <view class="row">
+          <text class="n-name">{{item.n}}</text>
+          <text class="n-sub px">{{item.sub}}</text>
         </view>
+        <text class="n-en px">{{item.en}}</text>
+        <text class="n-role">{{item.role}}</text>
       </view>
+      <text class="tag tag-npc">NPC</text>
+    </view>
 
-      <view class="npc-sec card">
-        <text class="npc-k">入住条件</text>
-        <text class="npc-v">{{npc.moveIn}}</text>
-      </view>
-
-      <view class="npc-sec card" wx:if="{{npc.feat.length}}">
-        <text class="npc-k">特色功能</text>
-        <text class="npc-v" wx:for="{{npc.feat}}" wx:for-item="f" wx:key="index">{{f}}</text>
-      </view>
-
-      <view class="npc-sec card">
-        <text class="npc-k">商店货单</text>
-        <block wx:if="{{npc.shop.length}}">
-          <view class="shop-row" wx:for="{{npc.shop}}" wx:for-item="s" wx:key="index">
-            <text class="sh-n">{{s.n}}</text>
-            <text class="sh-p px">{{s.p}}</text>
-            <text class="sh-c px" wx:if="{{s.cond}}">{{s.cond}}</text>
-          </view>
-        </block>
-        <text class="npc-v" wx:else>没有商店货单，仅提供附魔与起掘服务</text>
-      </view>
-    </block>
-
+    <!-- 其他相关改动 -->
+    <view class="sec-title"><view class="diamond" /><text class="sec-t">其他相关改动</text></view>
     <view class="npc-sec card">
-      <text class="npc-k">其他相关改动</text>
       <text class="npc-v" wx:for="{{other}}" wx:for-item="o" wx:key="index">{{o}}</text>
     </view>
 
     <view class="foot px">货单与入住条件对照官方 Wiki 核对 · ver {{ver}}</view>
+
+  <!-- 半屏详情弹窗：对齐原版图鉴详情卡 -->
+  <view class="mask" wx:if="{{cur}}" bindtap="closeSheet" />
+  <view class="sheet" wx:if="{{cur}}" catchtap="noop">
+    <view class="sheet-handle" bindtap="closeSheet" />
+    <view class="sh-head">
+      <view class="sh-art" style="box-shadow: 0 0 30rpx {{cur.glow}}66;">
+        <text class="sh-ico">{{cur.ico}}</text>
+      </view>
+      <view class="col flex-1">
+        <view class="row">
+          <text class="sh-name">{{cur.n}}</text>
+          <text class="tag tag-npc sh-tag">NPC</text>
+        </view>
+        <text class="sh-en px">{{cur.en}}</text>
+      </view>
+    </view>
+
+    <scroll-view class="sh-body" scroll-y>
+      <view class="sh-desc">{{cur.role}}</view>
+
+      <view class="stat-grid">
+        <view class="stat card span2">
+          <text class="st-k">入住条件</text>
+          <text class="st-v dim">{{cur.moveIn}}</text>
+        </view>
+      </view>
+
+      <!-- 服务说明 -->
+      <view class="sh-sec" wx:if="{{cur.feat.length}}">
+        <view class="sec-title"><view class="diamond" /><text class="sec-t">服务说明</text></view>
+        <text class="sh-line" wx:for="{{cur.feat}}" wx:for-item="f" wx:key="index">{{f}}</text>
+      </view>
+
+      <!-- 售卖商品 -->
+      <view class="sh-sec">
+        <view class="sec-title"><view class="diamond" /><text class="sec-t">售卖商品</text></view>
+        <block wx:if="{{cur.shop.length}}">
+          <view class="shop card" wx:for="{{cur.shop}}" wx:key="index">
+            <view class="sp-head">
+              <text class="sp-n">{{item.n}}</text>
+              <text class="sp-p px" wx:if="{{item.p}}">{{item.p}}</text>
+            </view>
+            <text class="sp-d" wx:if="{{item.cond}}">{{item.cond}}</text>
+          </view>
+        </block>
+        <text class="sh-line" wx:else>没有商店货单，仅提供附魔与起掘服务</text>
+      </view>
+    </scroll-view>
   </view>
 </view>

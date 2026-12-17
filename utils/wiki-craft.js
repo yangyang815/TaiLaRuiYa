@@ -22,7 +22,7 @@ function slotLabel(idx, slot) {
   const a = (slot || []).slice();
   let n = null;
   if (a.length && typeof a[a.length - 1] === "number") n = a.pop();
-  const t = a.map((x) => idx.zh[x] || x).join(" / ");
+  const t = a.map((x) => idx.zh[x] || x).join(" 或 ");
   return n != null ? t + "×" + n : t;
 }
 function craftableAlt(idx, slot) {
@@ -40,9 +40,25 @@ function rows(idx, rootEn, openSet, variantIdx) {
     if (!rec || !rec.length) return;
     // 根节点用所选变体（切换配方按钮生效），嵌套材料节点恒用首个变体（现行版本配方）
     const v2 = isRoot ? v : rec[0];
-    (v2.i || []).forEach((slot, si) => {
+    // 变体差分合并：多变体配方若同位置、同数量的材料不同，并列显示为「A 或 B」（如 金表或铂金表、冰雪镜或魔镜）
+    const baseI = v2.i || [];
+    const slots = baseI.map((slot, si) => {
+      const alts = [slot[0]];
+      if (rec.length > 1 && rec.every((rv) => Array.isArray(rv.i) && rv.i.length === baseI.length && rv.i[si] && (rv.i[si][1] || 1) === (slot[1] || 1))) {
+        rec.forEach((rv) => {
+          const nm = rv.i[si][0];
+          if (alts.indexOf(nm) < 0) alts.push(nm);
+        });
+      }
+      return alts.length > 1 ? alts.concat(slot.slice(1)) : slot;
+    });
+    slots.forEach((slot, si) => {
       const key = keyPrefix + "/" + si;
-      const alt = craftableAlt(idx, slot);
+      // 并列候选行：仅当每个候选都有配方（可合成或可微光互换）时才可展开；
+      // 任一候选不可合成（如 冰雪镜）则整行按世界获取材料处理，直接列出各自获取方式，避免误导
+      const names = slot.filter((x) => typeof x === "string");
+      const allCraftable = names.length > 1 ? names.every((x) => !!(idx.rec[x] && idx.rec[x].length)) : true;
+      const alt = allCraftable ? craftableAlt(idx, slot) : null;
       const inPath = alt && path.indexOf(alt) >= 0;
       const expandable = !!alt && !inPath;
       const open = expandable && seen.has(key);
@@ -58,7 +74,7 @@ function rows(idx, rootEn, openSet, variantIdx) {
         cyclic: !!inPath,
         icon: icon,
         station: v2.s || "",
-        obtTxt: isLeaf ? leafObt(idx, alt || slot[0]) : "",
+        obtTxt: isLeaf ? leafText(idx, slot) : "",
         f: (icon && icon.f) || "",
         vol: (icon && icon.vol) || "",
         artId: (icon && icon.artId) || ""
@@ -97,6 +113,13 @@ function rootInfo(idx, rootEn) {
 }
 function leafObt(idx, en) {
   return idx.obt[en] || "非合成物品 · 通过掉落 / 购买 / 采集获得";
+}
+// 并列候选行（A 或 B）的获取方式：逐候选标注，信息互不误导（如 冰雪镜或魔镜：前者仅宝箱、后者可合成）
+function leafText(idx, slot) {
+  const parts = (slot || [])
+    .filter((x) => typeof x === "string")
+    .map((x) => (idx.zh[x] || x) + "：" + (idx.obt[x] || "非合成物品 · 通过掉落 / 购买 / 采集获得"));
+  return parts.length ? parts.join(" ｜ ") : "非合成物品 · 通过掉落 / 购买 / 采集获得";
 }
 let _dataP = null;
 function dataPromise() {
