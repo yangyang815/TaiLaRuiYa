@@ -1,0 +1,566 @@
+{
+ "sahara_slicers": {
+  "url": "https://calamitymod.wiki.gg/images/Sahara_Slicers_Blades.png",
+  "kind": "PNG",
+  "projEn": "Sahara Slicers",
+  "size": 420
+ },
+ "barinade": {
+  "url": "https://calamitymod.wiki.gg/images/Barinade_Arrow.png",
+  "kind": "PNG",
+  "projEn": "Barinade",
+  "size": 200
+ },
+ "fungicide": {
+  "url": "https://calamitymod.wiki.gg/images/Fungi_Orb.png",
+  "kind": "PNG",
+  "projEn": "Fungicide",
+  "size": 156
+ },
+ "puff_shroom": {
+  "url": "https://calamitymod.wiki.gg/images/Puff_Cloud.gif",
+  "kind": "GIF",
+  "projEn": "Puff Shroom",
+  "size": 489
+ },
+ "mycoroot": {
+  "url": "https://calamitymod.wiki.gg/images/Fungi_Orb.png",
+  "kind": "PNG",
+  "projEn": "Mycoroot",
+  "size": 156
+ },
+ "infested_clawmerang": {
+  "url": "https://calamitymod.wiki.gg/images/Fungi_Orb.png",
+  "kind": "PNG",
+  "projEn": "Infested Clawmerang",
+  "size": 156
+ },
+ "perfect_dark": {
+  "url": "https://calamitymod.wiki.gg/images/Dark_Ball.png",
+  "kind": "PNG",
+  "projEn": "Perfect Dark",
+  "size": 197
+ },
+ "shaderain_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Shade_Nimbus_Cloud.gif",
+  "kind": "GIF",
+  "projEn": "Shaderain Staff",
+  "size": 6999
+ },
+ "rot_ball": {
+  "url": "https://calamitymod.wiki.gg/images/Shade_Nimbus_Cloud.gif",
+  "kind": "GIF",
+  "projEn": "Rot Ball",
+  "size": 6999
+ },
+ "vein_burster": {
+  "url": "https://calamitymod.wiki.gg/images/Blood_Ball.png",
+  "kind": "PNG",
+  "projEn": "Vein Burster",
+  "size": 295
+ },
+ "sausage_maker": {
+  "url": "https://calamitymod.wiki.gg/images/Sausage_Maker_Spear.png",
+  "kind": "PNG",
+  "projEn": "Sausage Maker",
+  "size": 324
+ },
+ "aorta": {
+  "url": "https://calamitymod.wiki.gg/images/Aorta_Yoyo.png",
+  "kind": "PNG",
+  "projEn": "Aorta",
+  "size": 245
+ },
+ "eviscerator": {
+  "url": "https://calamitymod.wiki.gg/images/Blood_Clot_Bullet.png",
+  "kind": "PNG",
+  "projEn": "Eviscerator",
+  "size": 110
+ },
+ "blood_bath": {
+  "url": "https://calamitymod.wiki.gg/images/Blood_Beam.png",
+  "kind": "PNG",
+  "projEn": "Blood Bath",
+  "size": 165
+ },
+ "tooth_ball": {
+  "url": "https://calamitymod.wiki.gg/images/Crimson_Nimbus_Cloud.gif",
+  "kind": "GIF",
+  "projEn": "Tooth Ball",
+  "size": 653
+ },
+ "overloaded_blaster": {
+  "url": "https://calamitymod.wiki.gg/images/Slime_Bolt.png",
+  "kind": "PNG",
+  "projEn": "Overloaded Blaster",
+  "size": 222
+ },
+ "abyssal_tome": {
+  "url": "https://calamitymod.wiki.gg/images/Unstable_Ebonian_Glob.png",
+  "kind": "PNG",
+  "projEn": "Abyssal Tome",
+  "size": 248
+ },
+ "hoarfrost_bow": {
+  "url": "https://calamitymod.wiki.gg/images/Mist_Arrow.gif",
+  "kind": "GIF",
+  "projEn": "Hoarfrost Bow",
+  "size": 506
+ },
+ "icebreaker": {
+  "url": "https://calamitymod.wiki.gg/images/Cosmic_Ice_Burst.gif",
+  "kind": "GIF",
+  "projEn": "Icebreaker",
+  "size": 2610
+ },
+ "avalanche": {
+  "url": "https://calamitymod.wiki.gg/images/Ice_Bomb.png",
+  "kind": "PNG",
+  "projEn": "Avalanche",
+  "size": 279
+ },
+ "snowstorm_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Snowflake.png",
+  "kind": "PNG",
+  "projEn": "Snowstorm Staff",
+  "size": 346
+ },
+ "barinautical": {
+  "url": "https://calamitymod.wiki.gg/images/Bolt_Arrow.png",
+  "kind": "PNG",
+  "projEn": "Barinautical",
+  "size": 174
+ },
+ "scourgeofthe_seas": {
+  "url": "https://calamitymod.wiki.gg/images/Scourge_Venom_Cloud.gif",
+  "kind": "GIF",
+  "projEn": "Scourge of the Seas",
+  "size": 3023
+ },
+ "brimlance": {
+  "url": "https://calamitymod.wiki.gg/images/Brimlance_Spear.png",
+  "kind": "PNG",
+  "projEn": "Brimlance",
+  "size": 366
+ },
+ "seething_discharge": {
+  "url": "https://calamitymod.wiki.gg/images/Brimstone_Hellblast.gif",
+  "kind": "GIF",
+  "projEn": "Seething Discharge",
+  "size": 1609
+ },
+ "dormant_brimseeker": {
+  "url": "https://calamitymod.wiki.gg/images/Brimseeker_Aura_Ball.png",
+  "kind": "PNG",
+  "projEn": "Dormant Brimseeker",
+  "size": 142
+ },
+ "hellborn": {
+  "url": "https://calamitymod.wiki.gg/images/Hellborn_Proj.gif",
+  "kind": "GIF",
+  "projEn": "Hellborn",
+  "size": 1792
+ },
+ "oblivion": {
+  "url": "https://calamitymod.wiki.gg/images/Brimstone_Dart.gif",
+  "kind": "GIF",
+  "projEn": "Oblivion",
+  "size": 672
+ },
+ "animosity": {
+  "url": "https://calamitymod.wiki.gg/images/Animosity_Bullet.png",
+  "kind": "PNG",
+  "projEn": "Animosity",
+  "size": 183
+ },
+ "lashesof_chaos": {
+  "url": "https://calamitymod.wiki.gg/images/Brimstone_Hellfireball.gif",
+  "kind": "GIF",
+  "projEn": "Lashes of Chaos",
+  "size": 2192
+ },
+ "greentide": {
+  "url": "https://calamitymod.wiki.gg/images/Greentide_Teeth.png",
+  "kind": "PNG",
+  "projEn": "Greentide",
+  "size": 241
+ },
+ "leviatitan": {
+  "url": "https://calamitymod.wiki.gg/images/Aqua_Blasts.gif",
+  "kind": "GIF",
+  "projEn": "Leviatitan",
+  "size": 28260
+ },
+ "anahitas_arpeggio": {
+  "url": "https://calamitymod.wiki.gg/images/Arpeggio_Note.png",
+  "kind": "PNG",
+  "projEn": "Anahita's Arpeggio",
+  "size": 238
+ },
+ "atlantis": {
+  "url": "https://calamitymod.wiki.gg/images/Atlantis_Spear.png",
+  "kind": "PNG",
+  "projEn": "Atlantis",
+  "size": 291
+ },
+ "gastric_belcher_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Gastric_Belcher_Bubble.png",
+  "kind": "PNG",
+  "projEn": "Gastric Belcher Staff",
+  "size": 195
+ },
+ "whitewater": {
+  "url": "https://calamitymod.wiki.gg/images/Water_Spear.png",
+  "kind": "PNG",
+  "projEn": "Whitewater",
+  "size": 223
+ },
+ "leviathan_teeth": {
+  "url": "https://calamitymod.wiki.gg/images/Leviathan_Tooth.png",
+  "kind": "PNG",
+  "projEn": "Leviathan Teeth",
+  "size": 310
+ },
+ "nebulash": {
+  "url": "https://calamitymod.wiki.gg/images/Nebulash_Flail.png",
+  "kind": "PNG",
+  "projEn": "Nebulash",
+  "size": 601
+ },
+ "alula_australis": {
+  "url": "https://calamitymod.wiki.gg/images/Astral_Star.png",
+  "kind": "PNG",
+  "projEn": "Alula Australis",
+  "size": 258
+ },
+ "borealis_bomber": {
+  "url": "https://calamitymod.wiki.gg/images/Aureus_Bomber.gif",
+  "kind": "GIF",
+  "projEn": "Borealis Bomber",
+  "size": 895
+ },
+ "auroradical_throw": {
+  "url": "https://calamitymod.wiki.gg/images/Auroradical_Star.png",
+  "kind": "PNG",
+  "projEn": "Auroradical Throw",
+  "size": 257
+ },
+ "virulence": {
+  "url": "https://calamitymod.wiki.gg/images/Virulent_Wave.gif",
+  "kind": "GIF",
+  "projEn": "Virulence",
+  "size": 1881
+ },
+ "malevolence": {
+  "url": "https://calamitymod.wiki.gg/images/Plague_Arrow.png",
+  "kind": "PNG",
+  "projEn": "Malevolence",
+  "size": 214
+ },
+ "plague_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Plague_Fang.png",
+  "kind": "PNG",
+  "projEn": "Plague Staff",
+  "size": 192
+ },
+ "fuel_cell_bundle": {
+  "url": "https://calamitymod.wiki.gg/images/Mini_Plaguebringer_Rocket.gif",
+  "kind": "GIF",
+  "projEn": "Fuel Cell Bundle",
+  "size": 495
+ },
+ "infected_remote": {
+  "url": "https://calamitymod.wiki.gg/images/Mini_Plaguebringer_Homing_Rocket.gif",
+  "kind": "GIF",
+  "projEn": "Infected Remote",
+  "size": 1111
+ },
+ "the_syringe": {
+  "url": "https://calamitymod.wiki.gg/images/Plague_Cinder.gif",
+  "kind": "GIF",
+  "projEn": "The Syringe",
+  "size": 357
+ },
+ "realm_ravager": {
+  "url": "https://calamitymod.wiki.gg/images/Realm_Ravager_Bullet.png",
+  "kind": "PNG",
+  "projEn": "Realm Ravager",
+  "size": 90
+ },
+ "spikecrag_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Spikecrag_Spike.png",
+  "kind": "PNG",
+  "projEn": "Spikecrag Staff",
+  "size": 166
+ },
+ "cranium_smasher": {
+  "url": "https://calamitymod.wiki.gg/images/Cranium_Disk_Explosive.png",
+  "kind": "PNG",
+  "projEn": "Cranium Smasher",
+  "size": 505
+ },
+ "vesuvius": {
+  "url": "https://calamitymod.wiki.gg/images/Molten_Asteroids.png",
+  "kind": "PNG",
+  "projEn": "Vesuvius",
+  "size": 861
+ },
+ "corpus_avertor": {
+  "url": "https://calamitymod.wiki.gg/images/thumb/Brimlash.png/34px-Brimlash.png",
+  "kind": "PNG",
+  "projEn": "Weapons",
+  "size": 1851
+ },
+ "the_microwave": {
+  "url": "https://calamitymod.wiki.gg/images/Microwave_Yoyo.png",
+  "kind": "PNG",
+  "projEn": "The Microwave",
+  "size": 176
+ },
+ "star_sputter": {
+  "url": "https://calamitymod.wiki.gg/images/Sputter_Comet.png",
+  "kind": "PNG",
+  "projEn": "Star Sputter",
+  "size": 164
+ },
+ "star_shower": {
+  "url": "https://calamitymod.wiki.gg/images/Astral_Star.png",
+  "kind": "PNG",
+  "projEn": "Star Shower",
+  "size": 258
+ },
+ "starspawn_helix_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Astral_Laser.gif",
+  "kind": "GIF",
+  "projEn": "Starspawn Helix Staff",
+  "size": 564
+ },
+ "gilded_proboscis": {
+  "url": "https://calamitymod.wiki.gg/images/Gilded_Proboscis_Spear.png",
+  "kind": "PNG",
+  "projEn": "Gilded Proboscis",
+  "size": 509
+ },
+ "rouge_slash": {
+  "url": "https://calamitymod.wiki.gg/images/Rouge_Slash_Waves.png",
+  "kind": "PNG",
+  "projEn": "Rouge Slash",
+  "size": 314
+ },
+ "blissful_bombardier": {
+  "url": "https://calamitymod.wiki.gg/images/Flare_Rocket.gif",
+  "kind": "GIF",
+  "projEn": "Blissful Bombardier",
+  "size": 878
+ },
+ "holy_collider": {
+  "url": "https://calamitymod.wiki.gg/images/Holy_Fire.gif",
+  "kind": "GIF",
+  "projEn": "Holy Collider",
+  "size": 809
+ },
+ "burning_revelation": {
+  "url": "https://calamitymod.wiki.gg/images/Burning_Revelation_Yoyo.png",
+  "kind": "PNG",
+  "projEn": "Burning Revelation",
+  "size": 280
+ },
+ "telluric_glare": {
+  "url": "https://calamitymod.wiki.gg/images/Radiant_Arrow.png",
+  "kind": "PNG",
+  "projEn": "Telluric Glare",
+  "size": 166
+ },
+ "skytide_dragoon": {
+  "url": "https://calamitymod.wiki.gg/images/Skytide_Dragoon_Holdout.png",
+  "kind": "PNG",
+  "projEn": "Skytide Dragoon",
+  "size": 790
+ },
+ "volterion": {
+  "url": "https://calamitymod.wiki.gg/images/Volterion_Flash.gif",
+  "kind": "GIF",
+  "projEn": "Volterion",
+  "size": 8875
+ },
+ "mirror_blade": {
+  "url": "https://calamitymod.wiki.gg/images/Mirror_Blast.gif",
+  "kind": "GIF",
+  "projEn": "Mirror Blade",
+  "size": 755
+ },
+ "void_concentration_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Void_Concentration_Orb.gif",
+  "kind": "GIF",
+  "projEn": "Void Concentration Staff",
+  "size": 1103
+ },
+ "cosmic_kunai": {
+  "url": "https://calamitymod.wiki.gg/images/Cosmic_Scythe.png",
+  "kind": "PNG",
+  "projEn": "Cosmic Kunai",
+  "size": 208
+ },
+ "terror_blade": {
+  "url": "https://calamitymod.wiki.gg/images/Terror_Beam.png",
+  "kind": "PNG",
+  "projEn": "Terror Blade",
+  "size": 192
+ },
+ "banshee_hook": {
+  "url": "https://calamitymod.wiki.gg/images/Banshee_Hook.png",
+  "kind": "PNG",
+  "projEn": "Banshee Hook",
+  "size": 651
+ },
+ "daemons_flame": {
+  "url": "https://calamitymod.wiki.gg/images/Daemon_Flame_Arrow.png",
+  "kind": "PNG",
+  "projEn": "Daemon's Flame",
+  "size": 166
+ },
+ "ghastly_visage": {
+  "url": "https://calamitymod.wiki.gg/images/Ghastly_Blast.png",
+  "kind": "PNG",
+  "projEn": "Ghastly Visage",
+  "size": 343
+ },
+ "ghoulish_gouger": {
+  "url": "https://calamitymod.wiki.gg/images/Phantasmal_Spirit.gif",
+  "kind": "GIF",
+  "projEn": "Ghoulish Gouger",
+  "size": 1346
+ },
+ "fetid_emesis": {
+  "url": "https://calamitymod.wiki.gg/images/Rotten_Gore.png",
+  "kind": "PNG",
+  "projEn": "Fetid Emesis",
+  "size": 165
+ },
+ "septic_skewer": {
+  "url": "https://calamitymod.wiki.gg/images/Septic_Harpoon.png",
+  "kind": "PNG",
+  "projEn": "Septic Skewer",
+  "size": 262
+ },
+ "vitriolic_viper": {
+  "url": "https://calamitymod.wiki.gg/images/Vitriolic_Viper_Fang.png",
+  "kind": "PNG",
+  "projEn": "Vitriolic Viper",
+  "size": 194
+ },
+ "cadaverous_carrion": {
+  "url": "https://calamitymod.wiki.gg/images/Old_Duke_Shark_Vomit.png",
+  "kind": "PNG",
+  "projEn": "Cadaverous Carrion",
+  "size": 485
+ },
+ "toxicant_twister": {
+  "url": "https://calamitymod.wiki.gg/images/thumb/Brimlash.png/34px-Brimlash.png",
+  "kind": "PNG",
+  "projEn": "Weapons",
+  "size": 1851
+ },
+ "maw_of_infinity": {
+  "url": "https://calamitymod.wiki.gg/images/Death_Fire.gif",
+  "kind": "GIF",
+  "projEn": "Maw of Infinity",
+  "size": 1726
+ },
+ "the_obliterator": {
+  "url": "https://calamitymod.wiki.gg/images/Obliterator_Yoyo.png",
+  "kind": "PNG",
+  "projEn": "The Obliterator",
+  "size": 212
+ },
+ "thread_of_eradication": {
+  "url": "https://calamitymod.wiki.gg/images/Nebula_Arrows.png",
+  "kind": "PNG",
+  "projEn": "Thread of Eradication",
+  "size": 209
+ },
+ "cosmic_discharge": {
+  "url": "https://calamitymod.wiki.gg/images/Cosmic_Ice_Burst.gif",
+  "kind": "GIF",
+  "projEn": "Cosmic Discharge",
+  "size": 2610
+ },
+ "the_burning_sky": {
+  "url": "https://calamitymod.wiki.gg/images/Burning_Meteor.png",
+  "kind": "PNG",
+  "projEn": "The Burning Sky",
+  "size": 295
+ },
+ "dragon_rage": {
+  "url": "https://calamitymod.wiki.gg/images/Dragon_Scales_Fireball.gif",
+  "kind": "GIF",
+  "projEn": "Dragon Rage",
+  "size": 1740
+ },
+ "chicken_cannon": {
+  "url": "https://calamitymod.wiki.gg/images/Chicken_Rocket.png",
+  "kind": "PNG",
+  "projEn": "Chicken Cannon",
+  "size": 232
+ },
+ "phoenix_flame_barrage": {
+  "url": "https://calamitymod.wiki.gg/images/Holy_Flame.gif",
+  "kind": "GIF",
+  "projEn": "Phoenix Flame Barrage",
+  "size": 505
+ },
+ "yharons_kindle_staff": {
+  "url": "https://calamitymod.wiki.gg/images/Dragon_Fireball.gif",
+  "kind": "GIF",
+  "projEn": "Yharon's Kindle Staff",
+  "size": 2635
+ },
+ "wrathwing": {
+  "url": "https://calamitymod.wiki.gg/images/Wrathwing_Spear.gif",
+  "kind": "GIF",
+  "projEn": "Wrathwing",
+  "size": 7616
+ },
+ "ares_exoskeleton": {
+  "url": "https://calamitymod.wiki.gg/images/Small_Ares_Arms.gif",
+  "kind": "GIF",
+  "projEn": "Ares' Exoskeleton",
+  "size": 15196
+ },
+ "atlas_munitions_beacon": {
+  "url": "https://calamitymod.wiki.gg/images/Drop_Pod.gif",
+  "kind": "GIF",
+  "projEn": "Atlas Munitions Beacon",
+  "size": 20013
+ },
+ "spine_of_thanatos": {
+  "url": "https://calamitymod.wiki.gg/images/Spine_of_Thanatos_Flail.png",
+  "kind": "PNG",
+  "projEn": "Spine of Thanatos",
+  "size": 998
+ },
+ "refraction_rotor": {
+  "url": "https://calamitymod.wiki.gg/images/Prism_Rocket.png",
+  "kind": "PNG",
+  "projEn": "Refraction Rotor",
+  "size": 260
+ },
+ "vigilance": {
+  "url": "https://calamitymod.wiki.gg/images/Brimstone_Dart.gif",
+  "kind": "GIF",
+  "projEn": "Vigilance",
+  "size": 672
+ },
+ "glacial_embrace": {
+  "url": "https://calamitymod.wiki.gg/images/Glacial_Embrace_Shield_Spike.png",
+  "kind": "PNG",
+  "projEn": "Glacial Embrace",
+  "size": 285
+ },
+ "seas_searing": {
+  "url": "https://calamitymod.wiki.gg/images/Briny_Spout.gif",
+  "kind": "GIF",
+  "projEn": "Sea's Searing",
+  "size": 3083
+ }
+}

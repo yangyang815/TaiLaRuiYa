@@ -135,31 +135,35 @@ Page({
     });
     wx.setNavigationBarTitle &&
       wx.setNavigationBarTitle({ title: "泰拉瑞亚" + e.name + "·攻略与获取" });
-    // 第二批：文本链接化/掉落/攻略等重计算延后一帧，不阻塞首屏渲染（We 分析实测 onLoad 长任务 81ms）
+    // 轻计算项并入首批渲染（drops/phases/relStrats 等均为毫秒级映射，延后插入反而造成
+    // 布局下推 → We 分析实测 CLS 1.64% 翻三倍）；仅文本链接化与 catalog 扩展保留延后
+    store.pushRecent(e.id, e.type);
+    const relStrats = dex.strats
+      .filter(
+        (s) =>
+          s.related.some((x) => x.id === e.id) ||
+          (e.type === "boss" && /boss/i.test(s.cat)) ||
+          (e.type === "item" && s.cat === "class" && s.cover === r.art)
+      )
+      .slice(0, 3)
+      .map((s) => ({ id: s.id, title: s.title, time: s.time }));
+    this.setData({
+      drops: (r.drops || []).map((d) => ({ id: d.id || "", name: d.name, rate: d.rate })),
+      phases: (r.phases || []).map((p) => ({ name: p.name, desc: p.desc })),
+      mechanics: r.mechanics || [],
+      exclusives: (r.exclusives || []).map((x) => ({ name: x.name, note: x.note })),
+      strategy: e.type === "seed" ? r.tips || [] : r.strategy || (r.tip ? [r.tip] : []),
+      relStrats: relStrats,
+      hasRecipe: !!dex.R.byId[e.id],
+      hasAcq: e.type === "item" && acq.has(e.id),
+      hasGuide: e.type === "boss" && !!GUIDES[e.id]
+    });
+    // 第二批：文本链接化是 onLoad 里的重活（正则全文扫描），延后一帧保首帧；链接化只加样式不改文本长度，无布局位移
     setTimeout(() => {
-      store.pushRecent(e.id, e.type);
       const obtainLinks = dex.linkify(obtainText, e.id);
-      const relStrats = dex.strats
-        .filter(
-          (s) =>
-            s.related.some((x) => x.id === e.id) ||
-            (e.type === "boss" && /boss/i.test(s.cat)) ||
-            (e.type === "item" && s.cat === "class" && s.cover === r.art)
-        )
-        .slice(0, 3)
-        .map((s) => ({ id: s.id, title: s.title, time: s.time }));
       this.setData({
-        drops: (r.drops || []).map((d) => ({ id: d.id || "", name: d.name, rate: d.rate })),
-        phases: (r.phases || []).map((p) => ({ name: p.name, desc: p.desc })),
-        mechanics: r.mechanics || [],
-        exclusives: (r.exclusives || []).map((x) => ({ name: x.name, note: x.note })),
-        strategy: e.type === "seed" ? r.tips || [] : r.strategy || (r.tip ? [r.tip] : []),
         obtainLinks: obtainLinks,
-        hasLnk: obtainLinks.some((s) => s.ref),
-        relStrats: relStrats,
-        hasRecipe: !!dex.R.byId[e.id],
-        hasAcq: e.type === "item" && acq.has(e.id),
-        hasGuide: e.type === "boss" && !!GUIDES[e.id]
+        hasLnk: obtainLinks.some((s) => s.ref)
       });
       if (!this._extTried) {
         this._extTried = true;
