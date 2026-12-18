@@ -96,3 +96,24 @@
 .rec { display: flex; align-items: center; gap: 12px; margin-bottom: 12rpx; padding: 22rpx 26rpx; }
 .rec-t { display: block; font-size: 28rpx; }
 .rec-s { display: block; font-size: 22rpx; opacity: 0.72; margin-top: 4rpx; }
+
+/* 特效演示：深色舞台衬托发光弹幕（异世界入口专属底色，不随主题变化） */
+.demo-stage {
+  height: 220rpx;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle at 20% 50%, #2A1018 0%, #16060B 60%, #0B0308 100%);
+}
+.demo-beam {
+  position: absolute; left: 20rpx; right: 20rpx; top: 50%;
+  height: 3rpx;
+  background: linear-gradient(90deg, transparent, rgba(232, 85, 85, 0.45) 30%, rgba(255, 205, 130, 0.55) 50%, rgba(232, 85, 85, 0.45) 70%, transparent);
+}
+.demo-img { width: 160rpx; height: 160rpx; }
+.demo-img.spin { animation: demoDrift 3.2s ease-in-out infinite; }
+/* PNG 静帧弹幕：轻微浮动模拟飞行（GIF 本身是动画无需处理） */
+@keyframes demoDrift {
+  0%, 100% { transform: translate(-14rpx, 0); }
+  50% { transform: translate(14rpx, -6rpx); }
+}
+.demo-note { display: block; font-size: 20rpx; color: var(--text-dim); margin-top: 10rpx; }

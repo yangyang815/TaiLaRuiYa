@@ -14,6 +14,7 @@
   border: 2rpx solid var(--line, rgba(255, 255, 255, 0.08));
 }
 .n-ico { font-size: 44rpx; line-height: 1; }
+.n-img { width: 64rpx; height: 64rpx; image-rendering: pixelated; }
 .n-name { font-size: 28rpx; font-weight: 800; color: var(--text); }
 .n-sub {
   font-size: 18rpx; color: var(--gold, #E8B44A);
@@ -35,6 +36,7 @@
   margin-right: 24rpx;
 }
 .npc-root .sh-ico { font-size: 64rpx; line-height: 1; }
+.npc-root .sh-img { width: 104rpx; height: 104rpx; image-rendering: pixelated; }
 .npc-root .sh-name { font-size: 38rpx; font-weight: 900; color: var(--text); margin-right: 14rpx; }
 .npc-root .sh-tag { margin-top: 6rpx; }
 .npc-root .sh-en { font-size: 18rpx; color: var(--text-faint); margin-top: 8rpx; }

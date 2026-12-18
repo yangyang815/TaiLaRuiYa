@@ -173,7 +173,7 @@ function buildSlides(weekly) {
 function fabInitPos(sys) {
   const sw = (sys && sys.windowWidth) || 375;
   const sh = (sys && sys.windowHeight) || 700;
-  const size = sw * 0.128; // 96rpx 换算 px（与 wxss 尺寸一致）
+  const size = sw * 0.149; // 圆球 112rpx 换算 px（与 wxss 尺寸一致）
   const topMin = ((sys && sys.statusBarHeight) || 20) + 56; // 避开导航/胶囊区
   let x = sw - size - 12;
   let y = sh - 190; // 默认落在 tabBar 上方
@@ -198,7 +198,6 @@ Page({
     fabSW: 375,
     fabSH: 700,
     fabTopMin: 80,
-    fabMenu: false,
     themeClass: "",
     daytime: false,
     greet: "",
@@ -587,25 +586,17 @@ Page({
   goFeedback() {
     wx.navigateTo({ url: "/pages/feedback/feedback" });
   },
-  // 灾厄专区：点词条进入（气泡由 onFabTap 弹出）；跳转后收起，返回首页时不残留展开态
+  // 灾厄专区：点按悬浮球直达（胶囊上已标注「灾厄」，由 fab.wxs 在非拖动 touchend 时触发）
   goCalamity() {
-    this.setData({ fabMenu: false });
     wx.navigateTo({
       url: "/pkg-cal/pages/calamity/calamity",
       fail: () => wx.showToast({ title: "页面打开失败", icon: "none" })
     });
   },
-  // 点按悬浮球：弹出/收起「灾厄专区」快捷词条（由 fab.wxs 在非拖动 touchend 时触发）
-  onFabTap() {
-    this.setData({ fabMenu: !this.data.fabMenu });
-  },
-  closeFabMenu() {
-    if (this.data.fabMenu) this.setData({ fabMenu: false });
-  },
-  // 悬浮球拖放落位：更新渲染基准 + 本地记忆（下次启动保持原位）；拖走时顺带收起词条
+  // 悬浮球拖放落位：更新渲染基准 + 本地记忆（下次启动保持原位）
   onFabDrop(p) {
     if (!p || typeof p.x !== "number" || typeof p.y !== "number") return;
-    this.setData({ fabX: p.x, fabY: p.y, fabMenu: false });
+    this.setData({ fabX: p.x, fabY: p.y });
     store.setCalFab({ x: p.x, y: p.y });
   },
   noop() {},

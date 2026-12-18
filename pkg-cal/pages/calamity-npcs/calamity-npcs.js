@@ -19,7 +19,8 @@ Page({
     npcs: [],
     other: npcsData.other,
     ver: npcsData.ver,
-    cur: null
+    cur: null,
+    imgErr: {}
   },
   onLoad () {
     const app = getApp()
@@ -45,6 +46,13 @@ Page({
     if (!n) return
     this.setData({ cur: n })
     wx.vibrateShort && wx.vibrateShort({ type: "light" })
+  },
+  onImgErr (e) {
+    const id = e.currentTarget.dataset.id
+    if (!id || this.data.imgErr[id]) return
+    const imgErr = Object.assign({}, this.data.imgErr)
+    imgErr[id] = true
+    this.setData({ imgErr: imgErr })
   },
   closeSheet () {
     this.setData({ cur: null })

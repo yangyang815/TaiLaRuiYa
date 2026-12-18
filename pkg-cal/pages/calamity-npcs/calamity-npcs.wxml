@@ -12,7 +12,10 @@
     <view class="sec-title"><view class="diamond" /><text class="sec-t">NPC 名册</text></view>
 
     <view class="npc-item card tappable" wx:for="{{npcs}}" wx:key="id" bindtap="onNpc" data-id="{{item.id}}" aria-label="{{item.n}}">
-      <view class="n-art" style="box-shadow: 0 0 16rpx {{item.glow}}55;"><text class="n-ico">{{item.ico}}</text></view>
+      <view class="n-art" style="box-shadow: 0 0 16rpx {{item.glow}}55;">
+        <image wx:if="{{item.icon && !imgErr[item.id]}}" class="n-img" src="/pkg-cal/assets/npc/{{item.icon}}.png" mode="aspectFit" binderror="onImgErr" data-id="{{item.id}}" />
+        <text wx:else class="n-ico">{{item.ico}}</text>
+      </view>
       <view class="col flex-1">
         <view class="row">
           <text class="n-name">{{item.n}}</text>
@@ -38,7 +41,8 @@
     <view class="sheet-handle" bindtap="closeSheet" />
     <view class="sh-head">
       <view class="sh-art" style="box-shadow: 0 0 30rpx {{cur.glow}}66;">
-        <text class="sh-ico">{{cur.ico}}</text>
+        <image wx:if="{{cur.icon && !imgErr[cur.id]}}" class="sh-img" src="/pkg-cal/assets/npc/{{cur.icon}}.png" mode="aspectFit" binderror="onImgErr" data-id="{{cur.id}}" />
+        <text wx:else class="sh-ico">{{cur.ico}}</text>
       </view>
       <view class="col flex-1">
         <view class="row">

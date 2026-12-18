@@ -3,6 +3,7 @@
 const cal = require("../../data/calamity-items")
 const ICONS = require("../../data/calamity-item-icons")
 const bosses = require("../../data/calamity-bosses")
+const DEMOS = require("../../data/calamity-demos")
 const ads = require("../../../utils/ads")
 const dex = require("../../../utils/dex")
 
@@ -172,9 +173,15 @@ Page({
       obText: obText,
       obLinks: obLinks,
       usageText: usageText,
-      recs: buildRecs(e, boss)
+      recs: buildRecs(e, boss),
+      demo: e && e.cat === "weapon" && DEMOS.demos[e.id] ? DEMOS.demos[e.id] : null,
+      demoErr: false
     })
     if (e) wx.setNavigationBarTitle({ title: "灾厄图鉴 · " + e.n })
+  },
+  onDemoErr () {
+    // 外链弹幕图失效（403/下架）时隐藏整个演示区块
+    this.setData({ demoErr: true })
   },
   onRecTap (e) {
     const url = e.currentTarget.dataset.url

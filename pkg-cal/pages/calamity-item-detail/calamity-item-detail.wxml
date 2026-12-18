@@ -55,6 +55,16 @@
       <view class="ob-line card">{{usageText}}</view>
     </block>
 
+    <!-- 特效演示：弹幕实际外观（官方 Wiki 资源直链，一期验证） -->
+    <block wx:if="{{demo && !demoErr}}">
+      <view class="sec-title"><view class="diamond" /><text class="sec-t">特效演示</text><text class="sec-more px">弹幕实际外观 · 据官方 Wiki</text></view>
+      <view class="demo-stage card">
+        <view class="demo-beam" />
+        <image class="demo-img {{demo.kind === 'PNG' ? 'spin' : ''}}" src="{{demo.url}}" mode="aspectFit" binderror="onDemoErr" />
+      </view>
+      <text class="demo-note px">「{{demo.proj}}」{{demo.kind === 'GIF' ? ' · 动图循环展示' : ' · 弹幕特写'}}</text>
+    </block>
+
     <!-- 获取方式：正文说明（对齐原版 obtain 区块，物品名可点击跳转） -->
     <block wx:if="{{obText}}">
       <view class="sec-title"><view class="diamond" /><text class="sec-t">获取方式</text><text class="sec-more px">点击物品名可跳转</text></view>

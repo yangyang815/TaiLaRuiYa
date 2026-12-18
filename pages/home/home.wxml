@@ -228,7 +228,7 @@
 
   <!-- 展开 / 收起 -->
   <view class="grid-more tappable" bindtap="toggleGrid">
-    <text class="gm-t">{{gridOpen ? '收起 ∧' : '展开全部 16 项 ∨'}}</text>
+    <text class="gm-t">{{gridOpen ? '收起 ∧' : '展开全部 ' + grid.length + ' 项 ∨'}}</text>
   </view>
   <view class="grid-tools">
     <text class="gt-hint px" wx:if="{{gridOpen}}">长按卡片可拖动排序</text>
@@ -289,7 +289,7 @@ function move(e, ins) {
   var dy = t.pageY - SY;
   if (dx * dx + dy * dy > 64) moved = true; // 8px 阈值
   var d = e.currentTarget.dataset;
-  var size = d.sw * 0.128; // 96rpx 换算 px，与 wxss 一致
+  var size = d.sw * 0.149; // 圆球 112rpx 换算 px，与 wxss 一致
   LW = clamp(BX + dx, 8, d.sw - size - 8);
   LT = clamp(BY + dy, d.topMin, d.sh - 130 - size); // 底部避开 tabBar
   ins.selectComponent("#calFab").setStyle("transform:translate3d(" + LW + "px," + LT + "px,0)");
@@ -300,21 +300,14 @@ function end(e, ins) {
   if (moved) {
     ins.callMethod("onFabDrop", { x: Math.round(LW), y: Math.round(LT) });
   } else {
-    // 点按：不直接跳转，弹出/收起「灾厄专区」快捷词条，点词条才进入
-    ins.callMethod("onFabTap");
+    // 点按：胶囊上已标注「灾厄」，直接进入专区
+    ins.callMethod("goCalamity");
   }
   moved = false;
 }
 
 module.exports = { start: start, move: move, end: end };
 </wxs>
-  <view class="cal-fab-mask" wx:if="{{fabMenu}}" catchtap="closeFabMenu" />
-  <view class="cal-fab-tip {{fabMenu ? 'on' : ''}} {{fabX > fabSW / 2 ? '' : 'flip'}}"
-    style="left:{{fabX > fabSW / 2 ? fabX - 92 : fabX + 58}}px; top:{{fabY + 3}}px;"
-    catchtap="goCalamity" aria-label="进入灾厄专区">
-    <text class="cal-fab-tip-t">灾厄专区</text>
-    <text class="cal-fab-tip-a">›</text>
-  </view>
   <view id="calFab"
     class="cal-fab"
     hidden="{{!fabShow}}"
@@ -325,8 +318,12 @@ module.exports = { start: start, move: move, end: end };
     catch:touchmove="{{fabTouch.move}}"
     catch:touchend="{{fabTouch.end}}"
     catch:touchcancel="{{fabTouch.end}}"
-    aria-label="灾厄专区菜单">
+    aria-label="进入灾厄专区">
+    <image class="cal-fab-spin" src="/assets/cal_fab_arc.png" mode="aspectFit" />
+    <view class="cal-fab-ring" />
+    <view class="cal-fab-ring r2" />
     <view class="cal-fab-halo" />
-    <pixel-icon art-id="crimtane_ore" size="56" />
+    <pixel-icon art-id="crimtane_ore" size="48" />
+    <text class="cal-fab-t">灾厄</text>
   </view>
 </view>

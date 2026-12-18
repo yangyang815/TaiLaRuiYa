@@ -1,0 +1,42 @@
+{
+ "perdition": {
+  "url": "https://calamitymod.wiki.gg/images/Lost_Soul_Gold.gif",
+  "kind": "GIF",
+  "size": 1900
+ },
+ "the_jailor": {
+  "url": "https://calamitymod.wiki.gg/images/Prism_Mine.gif",
+  "kind": "GIF",
+  "size": 5689
+ },
+ "condemnation": {
+  "url": "https://calamitymod.wiki.gg/images/Condemnation_Arrow.png",
+  "kind": "PNG",
+  "size": 1141
+ },
+ "surge_driver": {
+  "url": "https://calamitymod.wiki.gg/images/Prism_Laser.gif",
+  "kind": "GIF",
+  "size": 549
+ },
+ "heresy": {
+  "url": "https://calamitymod.wiki.gg/images/Lost_Soul_Gold.gif",
+  "kind": "GIF",
+  "size": 1900
+ },
+ "photon_ripper": {
+  "url": "https://calamitymod.wiki.gg/images/Photon_Ripper_%28projectile%29.gif",
+  "kind": "GIF",
+  "size": 6967
+ },
+ "vehemence": {
+  "url": "https://calamitymod.wiki.gg/images/Vehemence_%28projectile%29.png",
+  "kind": "PNG",
+  "size": 294
+ },
+ "the_atom_splitter": {
+  "url": "https://calamitymod.wiki.gg/images/The_Atom_Splitter_%28projectile%29.png",
+  "kind": "PNG",
+  "size": 2476
+ }
+}
