@@ -1,0 +1,198 @@
+[
+ {
+  "npc": "seaking",
+  "n": "松露虫",
+  "p": "25金",
+  "en": "",
+  "id": ""
+ },
+ {
+  "npc": "seaking",
+  "n": "血虫",
+  "p": "1白金",
+  "en": "",
+  "id": ""
+ },
+ {
+  "npc": "seaking",
+  "n": "任意晶塔",
+  "p": "10金",
+  "en": "",
+  "id": ""
+ },
+ {
+  "npc": "salesman",
+  "n": "红温诱饵",
+  "p": "15银",
+  "en": "Rage Bait",
+  "id": "rage bait"
+ },
+ {
+  "npc": "salesman",
+  "n": "老伙计钓竿",
+  "p": "35金",
+  "en": "Trusty Old Rod",
+  "id": "trusty old rod"
+ },
+ {
+  "npc": "salesman",
+  "n": "钓鱼大盘",
+  "p": "7~77银",
+  "en": "Fish Stocks",
+  "id": "fish stocks"
+ },
+ {
+  "npc": "salesman",
+  "n": "契约",
+  "p": "10金",
+  "en": "The Pact",
+  "id": "the pact"
+ },
+ {
+  "npc": "salesman",
+  "n": "角斗士金锁",
+  "p": "25金",
+  "en": "Gladiator's Locket",
+  "id": "gladiators locket"
+ },
+ {
+  "npc": "salesman",
+  "n": "卢克索的礼物",
+  "p": "15金",
+  "en": "Luxor's Gift",
+  "id": "luxors gift"
+ },
+ {
+  "npc": "salesman",
+  "n": "真菌共生体",
+  "p": "15金",
+  "en": "Fungal Symbiote",
+  "id": "fungal symbiote"
+ },
+ {
+  "npc": "salesman",
+  "n": "不稳定花岗岩核心",
+  "p": "25金",
+  "en": "Unstable Granite Core",
+  "id": "unstable granite core"
+ },
+ {
+  "npc": "salesman",
+  "n": "冰立方",
+  "p": "15金",
+  "en": "Frozen Cube",
+  "id": "frozen cube"
+ },
+ {
+  "npc": "salesman",
+  "n": "气功念珠",
+  "p": "10金",
+  "en": "Trinket of Chi",
+  "id": "trinket of chi"
+ },
+ {
+  "npc": "salesman",
+  "n": "黑暗之心",
+  "p": "5金",
+  "en": "Heart of Darkness",
+  "id": "heart of darkness"
+ },
+ {
+  "npc": "salesman",
+  "n": "压力药丸",
+  "p": "5金",
+  "en": "Stress Pills",
+  "id": "stress pills"
+ },
+ {
+  "npc": "bandit",
+  "n": "老旧骰子",
+  "p": "20金",
+  "en": "Old Die",
+  "id": "old die"
+ },
+ {
+  "npc": "bandit",
+  "n": "猛虎攀爬装备",
+  "p": "5金",
+  "en": "Tiger Climbing Gear",
+  "id": "tiger climbing gear"
+ },
+ {
+  "npc": "bandit",
+  "n": "冰点滴",
+  "p": "5金",
+  "en": "IV Drip on the Rocks",
+  "id": "iv drip on the rocks"
+ },
+ {
+  "npc": "bandit",
+  "n": "精准手套",
+  "p": "45金",
+  "en": "Glove of Precision",
+  "id": "glove of precision"
+ },
+ {
+  "npc": "bandit",
+  "n": "鲁莽手套",
+  "p": "45金",
+  "en": "Glove of Recklessness",
+  "id": "glove of recklessness"
+ },
+ {
+  "npc": "bandit",
+  "n": "虚空掠夺者",
+  "p": "1白金",
+  "en": "Ethereal Extorter",
+  "id": "ethereal extorter"
+ },
+ {
+  "npc": "bandit",
+  "n": "敬天神盗盒",
+  "p": "10白金",
+  "en": "Venerated Locket",
+  "id": "venerated locket"
+ },
+ {
+  "npc": "bandit",
+  "n": "浴火龙鳞",
+  "p": "15白金",
+  "en": "Dragon Scales",
+  "id": "dragon scales"
+ },
+ {
+  "npc": "bandit",
+  "n": "任意晶塔",
+  "p": "10金",
+  "en": "",
+  "id": ""
+ },
+ {
+  "npc": "archmage",
+  "n": "永冻秘药",
+  "p": "20金",
+  "en": "Permafrost's Concoction",
+  "id": "permafrosts concoction"
+ },
+ {
+  "npc": "archmage",
+  "n": "超级魔力药水",
+  "p": "15银",
+  "en": "",
+  "id": ""
+ },
+ {
+  "npc": "archmage",
+  "n": "魔法围巾帽",
+  "p": "5白金",
+  "en": "Magic Scarf and Hat",
+  "id": "magic scarf and hat"
+ },
+ {
+  "npc": "archmage",
+  "n": "任意晶塔",
+  "p": "10金",
+  "en": "",
+  "id": ""
+ }
+]

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>主包瘦身汇报 · 第一刀</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #F2F4F8; color: #1F2329; padding: 24px 12px;
+  }
+  .page {
+    max-width: 720px; margin: 0 auto; background: #fff;
+    border-radius: 12px; padding: 32px 36px; box-shadow: 0 2px 12px rgba(16,24,40,.08);
+  }
+  h1 { font-size: 22px; letter-spacing: .5px; }
+  .meta { color: #8A9099; font-size: 12px; margin-top: 6px; }
+  .meta b { color: #4A5560; }
+  .hero {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0;
+  }
+  .kpi {
+    background: #F7F9FB; border: 1px solid #E8ECF1; border-radius: 10px; padding: 14px 10px; text-align: center;
+  }
+  .kpi .v { font-size: 24px; font-weight: 700; color: #123; }
+  .kpi .v.green { color: #0A9A5B; }
+  .kpi .v.red { color: #D9480F; }
+  .kpi .l { font-size: 11px; color: #8A9099; margin-top: 4px; }
+  h2 { font-size: 15px; margin: 24px 0 10px; padding-left: 10px; border-left: 3px solid #3B74F1; }
+  p, li { font-size: 13px; line-height: 1.9; color: #3A4150; }
+  ul { padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #EEF1F5; padding: 8px 10px; text-align: left; }
+  th { background: #F7F9FB; color: #5A6470; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+  .t-safe { background: #E6F7EF; color: #0A9A5B; }
+  .t-wait { background: #FFF3E6; color: #D97A0F; }
+  .t-risk { background: #FDECEC; color: #D9480F; }
+  .callout {
+    background: #F0F6FF; border-left: 3px solid #3B74F1; border-radius: 6px;
+    padding: 12px 16px; font-size: 13px; line-height: 1.8; margin-top: 12px; color: #2A3550;
+  }
+  .foot { margin-top: 26px; padding-top: 14px; border-top: 1px dashed #E3E7ED; font-size: 11px; color: #9AA1AB; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>小程序主包瘦身汇报（第一刀）</h1>
+  <div class="meta">泰拉瑞亚攻略图鉴小程序 · <b>执行时间 2026-12-25</b> · 变更范围：仅删除无引用资源，未改动任何页面与逻辑</div>
+
+  <div class="hero">
+    <div class="kpi"><div class="v red">2KB</div><div class="l">瘦身前余量（贴死上限）</div></div>
+    <div class="kpi"><div class="v green">-173KB</div><div class="l">删除死资源体积</div></div>
+    <div class="kpi"><div class="v green">176KB</div><div class="l">瘦身后余量</div></div>
+    <div class="kpi"><div class="v green">0 警告</div><div class="l">校验 39 项全过</div></div>
+  </div>
+
+  <h2>一、为什么瘦身</h2>
+  <p>主包体积长期贴着微信 2048KB 上限运行（瘦身前余量仅 2KB），已连续三次开发中被"新增资源无法上传"卡住；同时 We 分析显示卡顿率偏高（11.6%，同类 6.0%），主包体积是启动注入与常驻内存的直接变量。瘦身列为后续开发的前置动作。</p>
+
+  <h2>二、删了什么</h2>
+  <p><b>assets/picture/ 目录整体删除</b>：8 张城镇背景 JPG（2026-09-10 入库的早期原型素材，后被像素画方案替代）。删除前做了两轮引用复查（字符串引用扫描 + 文件名单独复查，覆盖主包全部 18 页、8 个分包与所有组件/工具），确认<b>全项目运行时代码零引用</b>，属于死资源。</p>
+  <table>
+    <tr><th>文件</th><th style="text-align:right">体积</th><th>引用复查</th></tr>
+    <tr><td>seaside_hut.jpg</td><td class="num">26.1KB</td><td>零引用</td></tr>
+    <tr><td>desert_town.jpg</td><td class="num">24.0KB</td><td>零引用</td></tr>
+    <tr><td>snow_town.jpg</td><td class="num">23.9KB</td><td>零引用</td></tr>
+    <tr><td>mush_town.jpg</td><td class="num">23.9KB</td><td>零引用</td></tr>
+    <tr><td>forest_hut.jpg</td><td class="num">21.2KB</td><td>零引用</td></tr>
+    <tr><td>stone_house.jpg</td><td class="num">21.8KB</td><td>零引用</td></tr>
+    <tr><td>cabin.jpg</td><td class="num">17.3KB</td><td>零引用</td></tr>
+    <tr><td>cave_town.jpg</td><td class="num">15.0KB</td><td>零引用</td></tr>
+    <tr><td><b>合计</b></td><td class="num"><b>173KB</b></td><td><b>已删除（git 可恢复）</b></td></tr>
+  </table>
+
+  <h2>三、影响评估</h2>
+  <ul>
+    <li><b>页面布局：零影响。</b>没有任何页面显示过这些图，删除不引起任何界面变化。</li>
+    <li><b>内容：零影响。</b>图鉴、攻略、配方等全部内容数据不在本次删除范围。</li>
+    <li><b>功能：零影响。</b>删除后全项目（8 个分包 + 主包）残留引用扫描为 0；数据校验 39 项全过。</li>
+    <li><b>可回滚。</b>文件在 git 有跟踪历史，如发现遗漏可随时恢复。</li>
+  </ul>
+
+  <h2>四、后续瘦身路线（未执行）</h2>
+  <table>
+    <tr><th>刀次</th><th>内容</th><th style="text-align:right">预期收益</th><th>影响</th><th>时机</th></tr>
+    <tr><td><span class="tag t-safe">已执行</span>第一刀</td><td>删除死资源 assets/picture/</td><td class="num">173KB</td><td>零</td><td>本次 ✓</td></tr>
+    <tr><td><span class="tag t-wait">储备</span>第二刀</td><td>像素图标重压缩（已量化 256 色，空间已榨干）</td><td class="num">≈0</td><td>—</td><td>放弃</td></tr>
+    <tr><td><span class="tag t-risk">待评估</span>第三刀</td><td>怪物/种子/攻略/Boss攻略 4 个数据页移入分包</td><td class="num">≈170KB</td><td>跳转 URL 全量改写；历史分享卡片失效；详情页相关攻略需改异步加载</td><td>三期版本一起</td></tr>
+  </table>
+  <div class="callout">
+    <b>结论：</b>第一刀属纯收益清理（无引用死资源），用户与页面均无感知；主包余量已从"贴死"回到健康水位（176KB），三期开发的空间需求得到保障。第三刀因涉及分享卡失效与跨包依赖改造，与三期功能合并为一次大版本发布，避免单独引入波动。
+  </div>
+
+  <div class="foot">
+    <span>数据来源：verify-data 校验脚本（39 项）+ 全项目引用扫描</span>
+    <span>汇报日期 2026-12-25</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+[
+ {
+  "id": "shellshooter",
+  "n": "螺壳重弓",
+  "en": "Shellshooter",
+  "desc": "Its best modifier is Unreal."
+ },
+ {
+  "id": "snap_clam",
+  "n": "夹贝",
+  "en": "SnapClam",
+  "desc": "Performing a stealth strike with the Snap Clam will cause five clams to be thrown out at once. The Clammed debuff will also cause enemies to lose 75 health per second."
+ },
+ {
+  "id": "sand_dollar",
+  "n": "沙钱",
+  "en": "SandDollar",
+  "desc": "Performing a stealth strike with the Sand Dollar will throw an additional 2 sand dollars. They travel farther and each spawn a coral shard on enemy hits, which is slightly affected by gravity."
+ },
+ {
+  "id": "waywasher",
+  "n": "清道夫",
+  "en": "Waywasher",
+  "desc": "Its best modifier is Mythical. However, the weapon's mana cost will not be affected."
+ },
+ {
+  "id": "amidias_trident",
+  "n": "海王三叉戟",
+  "en": "AmidiasTrident",
+  "desc": "Its best modifier is Godly. It cannot get modifiers that affect size."
+ },
+ {
+  "id": "enchanted_conch",
+  "n": "附魔海螺",
+  "en": "EnchantedConch",
+  "desc": "Its best modifier is Ruthless. The Mythical modifier provides the widest array of stat bonuses, but these primarily affect the initial summon rather than the resulting minion. Additionally, minions cannot deal critical hits. The only lasting advantage a Mythical Enchanted Conch has over a Ruthless one is knockback."
+ },
+ {
+  "id": "polyp_launcher",
+  "n": "珊瑚召唤杖",
+  "en": "PolypLauncher",
+  "desc": "Its best modifier is Ruthless. The Mythical modifier provides the widest array of stat bonuses, but these primarily affect the initial summon rather than the resulting minion. Additionally, minions cannot deal critical hits. The only lasting advantage a Mythical Polyp Launcher has over a Ruthless one is knockback."
+ },
+ {
+  "id": "omni_gun",
+  "n": "交变万能枪",
+  "en": "OmniGun",
+  "desc": "Its best modifier is Unreal."
+ },
+ {
+  "id": "the_wand",
+  "n": "神杖·暴风灼炎",
+  "en": "TheWand",
+  "desc": "Its extremely low base damage applies only to the initial projectile. The infernado it creates can extend upwards through solid blocks and hits for 599 magic damage."
+ },
+ {
+  "id": "cinquedea",
+  "n": "五指剑",
+  "en": "Cinquedea",
+  "desc": "Performing a stealth strike with the Cinquedea will cause the next dagger thrown to briefly stick to the enemy before launching forward with infinite pierce. These daggers have an 150% damage modifier and 125% velocity multiplier."
+ },
+ {
+  "id": "glaive",
+  "n": "回飞刃",
+  "en": "Glaive",
+  "desc": "Performing a stealth strike with the Glaive will cause the thrown glaive to deal 40% damage, pierce infinitely, and inflict a shred effect on the first target, dealing 100 damage per second for 5 seconds. Additionally, it summons a ring of orbiting glaives that last for 5 seconds. The orbiting glaive ring can hit targets once every 0.167 seconds and has 10 knockback."
+ },
+ {
+  "id": "deep_wounder",
+  "n": "深渊裂斧",
+  "en": "DeepWounder",
+  "desc": "Performing a stealth strike with the Deep Wounder will cause the next hatchet to deal 210% damage, travel at a much higher velocity and leave a trail of water behind it. The water projectiles deal 5% damage and are unaffected by any damage bonuses."
+ },
+ {
+  "id": "celestial_reaper",
+  "n": "掠星镰",
+  "en": "CelestialReaper",
+  "desc": "Performing a stealth strike with the Celestial Reaper will cause the next scythe to deal 90% damage and leave behind additional damaging afterimages as it travels; these spawn in greater quantities as the main scythe hits more enemies, but deal 22.5% damage."
+ },
+ {
+  "id": "frostbite_blaster",
+  "n": "霜牙冲击波",
+  "en": "FrostbiteBlaster",
+  "desc": "Its best modifier is Unreal."
+ },
+ {
+  "id": "icicle_trident",
+  "n": "冰锥三叉戟",
+  "en": "IcicleTrident",
+  "desc": "Its best modifier is Mythical."
+ },
+ {
+  "id": "ice_star",
+  "n": "冰花",
+  "en": "IceStar",
+  "desc": "Performing a stealth strike with the Ice Star will cause the next star thrown to pierce infinitely for four seconds before disappearing, and release rings of 8 smaller ice stars on enemy hits that deal 80% damage. The smaller ice stars will not be released if 10 or more stars are already present."
+ },
+ {
+  "id": "arctic_bear_paw",
+  "n": "北极熊爪",
+  "en": "ArcticBearPaw",
+  "desc": "Its best modifier is Mythical."
+ },
+ {
+  "id": "frosty_flare",
+  "n": "霜冻引信",
+  "en": "FrostyFlare",
+  "desc": "Performing a stealth strike with the Frosty Flare causes homing phantom copies of the Frosty Flare to rain down instead of icicle shards. The phantom copies deal 60% damage, can spawn ice shards, and count towards the maximum of five flares on an enemy."
+ },
+ {
+  "id": "cryophobia",
+  "n": "恐寒症",
+  "en": "Cryophobia",
+  "desc": "Its best modifier is Mythical."
+ },
+ {
+  "id": "cryogenic_staff",
+  "n": "寒极法杖",
+  "en": "CryogenicStaff",
+  "desc": "Its best modifier is Ruthless. The Mythical modifier provides the widest array of stat bonuses, but these primarily affect the initial summon rather than the resulting minion. Additionally, minions cannot deal critical hits. The only lasting advantage a Mythical Cryogenic Staff has over a Ruthless one is knockback."
+ },
+ {
+  "id": "absolute_zero",
+  "n": "绝对零度",
+  "en": "AbsoluteZero",
+  "desc": "Its best modifier is Legendary."
+ },
+ {
+  "id": "eternal_blizzard",
+  "n": "恒吹雪",
+  "en": "EternalBlizzard",
+  "desc": "Its best modifier is Unreal."
+ },
+ {
+  "id": "winters_fury",
+  "n": "凛冬之怒",
+  "en": "WintersFury",
+  "desc": "Its best modifier is Mythical."
+ }
+]

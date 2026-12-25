@@ -1,0 +1,386 @@
+{
+ "hit": [
+  {
+   "npc": "seaking",
+   "n": "螺壳重弓",
+   "p": "2金",
+   "cond": "",
+   "key": "Shellshooter",
+   "catFile": "Weapons_Ranged"
+  },
+  {
+   "npc": "seaking",
+   "n": "夹贝",
+   "p": "2金",
+   "cond": "",
+   "key": "SnapClam",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "seaking",
+   "n": "沙钱",
+   "p": "1金",
+   "cond": "",
+   "key": "SandDollar",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "seaking",
+   "n": "清道夫",
+   "p": "2金",
+   "cond": "",
+   "key": "Waywasher",
+   "catFile": "Weapons_Magic"
+  },
+  {
+   "npc": "seaking",
+   "n": "海王三叉戟",
+   "p": "2金",
+   "cond": "",
+   "key": "AmidiasTrident",
+   "catFile": "Weapons_Melee"
+  },
+  {
+   "npc": "seaking",
+   "n": "附魔海螺",
+   "p": "2金",
+   "cond": "",
+   "key": "EnchantedConch",
+   "catFile": "Weapons_Summon"
+  },
+  {
+   "npc": "seaking",
+   "n": "珊瑚召唤杖",
+   "p": "2金",
+   "cond": "",
+   "key": "PolypLauncher",
+   "catFile": "Weapons_Summon"
+  },
+  {
+   "npc": "salesman",
+   "n": "绝命合剂",
+   "p": "1金",
+   "cond": "满月/下弦月/新月/上弦月",
+   "key": "TheConcoction",
+   "catFile": "Potions"
+  },
+  {
+   "npc": "salesman",
+   "n": "灵疸妙药",
+   "p": "10银",
+   "cond": "亏凸月/残月/蛾眉月/盈凸月",
+   "key": "TheElixir",
+   "catFile": "Potions"
+  },
+  {
+   "npc": "salesman",
+   "n": "培根油",
+   "p": "30银",
+   "cond": "满月/亏凸月/下弦月/残月",
+   "key": "BaconOil",
+   "catFile": "Potions"
+  },
+  {
+   "npc": "salesman",
+   "n": "三冥治",
+   "p": "55银",
+   "cond": "新月/蛾眉月/上弦月/盈凸月",
+   "key": "TheSandwich",
+   "catFile": "Potions"
+  },
+  {
+   "npc": "salesman",
+   "n": "强袭重铸券",
+   "p": "7金",
+   "cond": "击败哥布林入侵后",
+   "key": "CombatVoucher",
+   "catFile": "Tools"
+  },
+  {
+   "npc": "salesman",
+   "n": "好斗重铸券",
+   "p": "7金",
+   "cond": "击败哥布林入侵后；亏凸月/残月/蛾眉月/盈凸月",
+   "key": "AggressiveVoucher",
+   "catFile": "Tools"
+  },
+  {
+   "npc": "salesman",
+   "n": "奇异重铸券",
+   "p": "7金",
+   "cond": "击败哥布林入侵后；亏凸月/残月/蛾眉月/盈凸月",
+   "key": "OddVoucher",
+   "catFile": "Tools"
+  },
+  {
+   "npc": "salesman",
+   "n": "永固重铸券",
+   "p": "7金",
+   "cond": "击败哥布林入侵后；满月/下弦月/新月/上弦月",
+   "key": "UnbreakableVoucher",
+   "catFile": "Tools"
+  },
+  {
+   "npc": "salesman",
+   "n": "急迫重铸券",
+   "p": "7金",
+   "cond": "击败哥布林入侵后；满月/下弦月/新月/上弦月",
+   "key": "HurriedVoucher",
+   "catFile": "Tools"
+  },
+  {
+   "npc": "salesman",
+   "n": "暴食搅拌器",
+   "p": "10金",
+   "cond": "",
+   "key": "GluttonyBlender",
+   "catFile": "Placeables"
+  },
+  {
+   "npc": "salesman",
+   "n": "强欲之瓮",
+   "p": "5金",
+   "cond": "",
+   "key": "GreedPot",
+   "catFile": "Placeables"
+  },
+  {
+   "npc": "salesman",
+   "n": "魔猪的礼物",
+   "p": "5金",
+   "cond": "",
+   "key": "TheGift",
+   "catFile": "Tools"
+  },
+  {
+   "npc": "salesman",
+   "n": "丰碑",
+   "p": "1白金",
+   "cond": "困难模式",
+   "key": "TheMonument",
+   "catFile": "Placeables"
+  },
+  {
+   "npc": "salesman",
+   "n": "猪猪许可证",
+   "p": "5金",
+   "cond": "困难模式",
+   "key": "TheHousingContract",
+   "catFile": "SummonItems"
+  },
+  {
+   "npc": "salesman",
+   "n": "交变万能枪",
+   "p": "1白金",
+   "cond": "击败石巨人后",
+   "key": "OmniGun",
+   "catFile": "Weapons_Ranged"
+  },
+  {
+   "npc": "salesman",
+   "n": "神杖·暴风灼炎",
+   "p": "15白金",
+   "cond": "击败犽戎后",
+   "key": "TheWand",
+   "catFile": "Weapons_Magic"
+  },
+  {
+   "npc": "salesman",
+   "n": "血腥雕像",
+   "p": "10金",
+   "cond": "找到血腥雕像后；下弦月",
+   "key": "CrimsonEffigy",
+   "catFile": "Placeables"
+  },
+  {
+   "npc": "salesman",
+   "n": "腐化雕像",
+   "p": "10金",
+   "cond": "找到腐化雕像后；上弦月",
+   "key": "CorruptionEffigy",
+   "catFile": "Placeables"
+  },
+  {
+   "npc": "bandit",
+   "n": "五指剑",
+   "p": "10金",
+   "cond": "",
+   "key": "Cinquedea",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "bandit",
+   "n": "回飞刃",
+   "p": "10金",
+   "cond": "",
+   "key": "Glaive",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "bandit",
+   "n": "盗贼铸币",
+   "p": "1白金",
+   "cond": "击败海盗入侵后",
+   "key": "ThiefsDime",
+   "catFile": "Pets"
+  },
+  {
+   "npc": "bandit",
+   "n": "动量电容器",
+   "p": "50金",
+   "cond": "击败全部三个机械 Boss 后",
+   "key": "MomentumCapacitor",
+   "catFile": "Tools"
+  },
+  {
+   "npc": "bandit",
+   "n": "深渊裂斧",
+   "p": "45金",
+   "cond": "击败灾厄之影后",
+   "key": "DeepWounder",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "bandit",
+   "n": "掠星镰",
+   "p": "3白金",
+   "cond": "击败月亮领主后",
+   "key": "CelestialReaper",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "bandit",
+   "n": "猫眼石",
+   "p": "5白金",
+   "cond": "",
+   "key": "BearsEye",
+   "catFile": "Pets"
+  },
+  {
+   "npc": "archmage",
+   "n": "霜牙冲击波",
+   "p": "20金",
+   "cond": "",
+   "key": "FrostbiteBlaster",
+   "catFile": "Weapons_Ranged"
+  },
+  {
+   "npc": "archmage",
+   "n": "冰锥三叉戟",
+   "p": "20金",
+   "cond": "",
+   "key": "IcicleTrident",
+   "catFile": "Weapons_Magic"
+  },
+  {
+   "npc": "archmage",
+   "n": "冰花",
+   "p": "20金",
+   "cond": "",
+   "key": "IceStar",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "archmage",
+   "n": "北极熊爪",
+   "p": "35金",
+   "cond": "击败全部三个机械 Boss 后",
+   "key": "ArcticBearPaw",
+   "catFile": "Weapons_Magic"
+  },
+  {
+   "npc": "archmage",
+   "n": "霜冻引信",
+   "p": "35金",
+   "cond": "击败全部三个机械 Boss 后",
+   "key": "FrostyFlare",
+   "catFile": "Weapons_Rogue"
+  },
+  {
+   "npc": "archmage",
+   "n": "恐寒症",
+   "p": "35金",
+   "cond": "击败全部三个机械 Boss 后",
+   "key": "Cryophobia",
+   "catFile": "Weapons_Magic"
+  },
+  {
+   "npc": "archmage",
+   "n": "寒极法杖",
+   "p": "35金",
+   "cond": "击败全部三个机械 Boss 后",
+   "key": "CryogenicStaff",
+   "catFile": "Weapons_Summon"
+  },
+  {
+   "npc": "archmage",
+   "n": "绝对零度",
+   "p": "60金",
+   "cond": "击败霜月全部迷你 Boss 后",
+   "key": "AbsoluteZero",
+   "catFile": "Weapons_Melee"
+  },
+  {
+   "npc": "archmage",
+   "n": "恒吹雪",
+   "p": "60金",
+   "cond": "击败霜月全部迷你 Boss 后",
+   "key": "EternalBlizzard",
+   "catFile": "Weapons_Ranged"
+  },
+  {
+   "npc": "archmage",
+   "n": "凛冬之怒",
+   "p": "60金",
+   "cond": "击败霜月全部迷你 Boss 后",
+   "key": "WintersFury",
+   "catFile": "Weapons_Magic"
+  },
+  {
+   "npc": "archmage",
+   "n": "霜冻天塔柱",
+   "p": "25金",
+   "cond": "",
+   "key": "FrigidMonolith",
+   "catFile": "Placeables"
+  },
+  {
+   "npc": "archmage",
+   "n": "血之符文",
+   "p": "1金",
+   "cond": "持有寒冰弹幕时",
+   "key": "BloodRune",
+   "catFile": "Ammo"
+  }
+ ],
+ "miss": [
+  "seaking:松露虫",
+  "seaking:血虫",
+  "seaking:任意晶塔",
+  "salesman:红温诱饵",
+  "salesman:老伙计钓竿",
+  "salesman:钓鱼大盘",
+  "salesman:契约",
+  "salesman:角斗士金锁",
+  "salesman:卢克索的礼物",
+  "salesman:真菌共生体",
+  "salesman:不稳定花岗岩核心",
+  "salesman:冰立方",
+  "salesman:气功念珠",
+  "salesman:黑暗之心",
+  "salesman:压力药丸",
+  "bandit:老旧骰子",
+  "bandit:猛虎攀爬装备",
+  "bandit:冰点滴",
+  "bandit:精准手套",
+  "bandit:鲁莽手套",
+  "bandit:虚空掠夺者",
+  "bandit:敬天神盗盒",
+  "bandit:浴火龙鳞",
+  "bandit:任意晶塔",
+  "archmage:永冻秘药",
+  "archmage:超级魔力药水",
+  "archmage:魔法围巾帽",
+  "archmage:任意晶塔"
+ ]
+}

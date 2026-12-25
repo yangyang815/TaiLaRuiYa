@@ -3,6 +3,8 @@
 // 64 条药水获取方式（ob）自灾厄中文维基合成表核对补录（2026-11-24）
 // 138 条武器数值（dmg/use/kb/mana/crit）自英文官方 Wiki item infobox 抓取（2026-11-24，cal-patch-stats.js）
 // 13 条高频配方材料补录（use 反查自动生成）（2026-11-25，cal-patch-materials.js）
+// 44 条 NPC 商店商品补录（海王/酿酒师/强盗/大法师货单，2026-12-25，npc-goods 管线）
+// 22 条 NPC 商品二期补录（round6：冰立方/气功念珠/黑暗之心等，2026-12-25）
 // 材料/召唤物获取方式（ob 44 条）自灾厄中文维基核对补录（2026-11-25，cal-patch-ob2.js）；血蠕虫/海鲜饵料脏名修正、泰坦之心归类召唤物
 // 掉落来源 2026-11-22 对维基全量核对；管线：cal-extract-weapons → cal-match-items → cal-gen-items → cal-fill-potions → cal-patch-details → cal-patch-ob → cal-patch-stats → cal-patch-materials → cal-patch-ob2
 // ver: 2026-11-25
@@ -329,5 +331,68 @@ module.exports={
     { id:"demonite_bar", n:"魔矿锭", en:"Demonite Bar", cat:"material", stg:"pre", boss:"cal_hive_mind", rate:"10-15 锭（100%）", rare:"1", ob:"击败「腐巢意志」掉落 10-15 锭（100%）；或 3 魔矿 @ 熔炉合成", use:"用于合成：暗影系装备与灾厄腐化装备" },
     { id:"crimtane_bar", n:"猩红矿锭", en:"Crimtane Bar", cat:"material", stg:"pre", boss:"cal_perforators", rate:"10-15 锭（100%）", rare:"1", ob:"击败「血肉宿主」掉落 10-15 锭（100%）；或 3 猩红矿 @ 熔炉合成", use:"用于合成：猩红系装备与灾厄血腥装备" },
     { id:"pristine_fury", n:"纯元怒焰", en:"Pristine Fury", cat:"weapon", cls:"ranged", stg:"ml", boss:"cal_providence", rate:"10%", rare:"12", dmg:"60", use:"15", purpose:"伤害不算突出，但机制有特色，特定场合能发挥作用。", kb:"5", ob:"击败「亵渎天神」掉落（10%）", tip:"发射一股猛烈的、造成圣炎减益的螺旋烈焰，爆裂成一阵烟雾；右键散布易燃圣晶粉尘" }
+    ,
+    { id:"shellshooter", n:"螺壳重弓", en:"Shellshooter", cat:"weapon", cls:"ranged", rare:"2", ob:"从「海王」处购买（2金）。" , purpose:"海王出售的远程步枪，发射高速螺壳弹射击敌人，最佳修饰语为虚幻。" },
+    { id:"snap_clam", n:"夹贝", en:"SnapClam", cat:"weapon", cls:"rogue", ob:"从「海王」处购买（2金）。" , purpose:"盗贼回旋镖，潜行攻击一次掷出五枚夹贝，夹伤减益会让敌人持续掉血。" , rare:"2" },
+    { id:"sand_dollar", n:"沙钱", en:"SandDollar", cat:"weapon", cls:"rogue", ob:"从「海王」处购买（1金）。" , purpose:"盗贼投掷武器，潜行攻击额外掷出两枚沙钱，飞行更远且命中后生成珊瑚碎片。" , rare:"2" },
+    { id:"waywasher", n:"清道夫", en:"Waywasher", cat:"weapon", cls:"magic", rare:"2", ob:"从「海王」处购买（2金）。" , purpose:"海王出售的魔法枪械，喷吐水柱清扫成片敌人，不受魔力消耗影响。" },
+    { id:"amidias_trident", n:"海王三叉戟", en:"AmidiasTrident", cat:"weapon", cls:"melee", ob:"从「海王」处购买（2金）。" , purpose:"海王的标志性三叉戟，投掷后贯穿敌人，无法获得影响尺寸的修饰语。" , rare:"2" },
+    { id:"enchanted_conch", n:"附魔海螺", en:"EnchantedConch", cat:"weapon", cls:"summon", ob:"从「海王」处购买（2金）。" , purpose:"召唤附魔海螺仆从协助作战，神话修饰语主要强化初始召唤体。" , rare:"2" },
+    { id:"polyp_launcher", n:"珊瑚召唤杖", en:"PolypLauncher", cat:"weapon", cls:"summon", ob:"从「海王」处购买（2金）。" , purpose:"召唤珊瑚息肉仆从协助作战，神话修饰语主要强化初始召唤体。" , rare:"2" },
+    { id:"combat_voucher", n:"强袭重铸券", en:"CombatVoucher", cat:"material", ob:"从「酿酒师」处购买（7金）。击败哥布林入侵后。" , rare:"2" },
+    { id:"aggressive_voucher", n:"好斗重铸券", en:"AggressiveVoucher", cat:"material", ob:"从「酿酒师」处购买（7金）。击败哥布林入侵后；亏凸月/残月/蛾眉月/盈凸月。" , rare:"2" },
+    { id:"odd_voucher", n:"奇异重铸券", en:"OddVoucher", cat:"material", ob:"从「酿酒师」处购买（7金）。击败哥布林入侵后；亏凸月/残月/蛾眉月/盈凸月。" , rare:"2" },
+    { id:"unbreakable_voucher", n:"永固重铸券", en:"UnbreakableVoucher", cat:"material", ob:"从「酿酒师」处购买（7金）。击败哥布林入侵后；满月/下弦月/新月/上弦月。" , rare:"2" },
+    { id:"hurried_voucher", n:"急迫重铸券", en:"HurriedVoucher", cat:"material", ob:"从「酿酒师」处购买（7金）。击败哥布林入侵后；满月/下弦月/新月/上弦月。" , rare:"2" },
+    { id:"gluttony_blender", n:"暴食搅拌器", en:"GluttonyBlender", cat:"material", ob:"从「酿酒师」处购买（10金）。" , rare:"3"  },
+    { id:"greed_pot", n:"强欲之瓮", en:"GreedPot", cat:"material", ob:"从「酿酒师」处购买（5金）。" , rare:"3" },
+    { id:"the_gift", n:"魔猪的礼物", en:"TheGift", cat:"material", ob:"从「酿酒师」处购买（5金）。" , rare:"2" },
+    { id:"the_monument", n:"丰碑", en:"TheMonument", cat:"material", ob:"从「酿酒师」处购买（1白金）。困难模式。" , rare:"5"  },
+    { id:"omni_gun", n:"交变万能枪", en:"OmniGun", cat:"weapon", cls:"ranged", ob:"从「酿酒师」处购买（1白金）。击败石巨人后。" , purpose:"交变万能枪，发射可切换形态的万能弹幕覆盖多种作战场景。" , rare:"8" },
+    { id:"the_wand", n:"神杖·暴风灼炎", en:"TheWand", cat:"weapon", cls:"magic", ob:"从「酿酒师」处购买（15白金）。击败犽戎后。" , purpose:"发射初始伤害极低的弹体，但生成的炼狱龙卷可穿透方块并持续造成高额伤害。" , rare:"15" },
+    { id:"crimson_effigy", n:"血腥雕像", en:"CrimsonEffigy", cat:"material", ob:"从「酿酒师」处购买（10金）。找到血腥雕像后；下弦月。" , rare:"3" },
+    { id:"corruption_effigy", n:"腐化雕像", en:"CorruptionEffigy", cat:"material", ob:"从「酿酒师」处购买（10金）。找到腐化雕像后；上弦月。" , rare:"3" },
+    { id:"cinquedea", n:"五指剑", en:"Cinquedea", cat:"weapon", cls:"rogue", rare:"3", ob:"从「强盗」处购买（10金）。" , purpose:"盗贼短剑，潜行攻击令短剑短暂钉住敌人后以无限穿透暴射飞出。" },
+    { id:"glaive", n:"回飞刃", en:"Glaive", cat:"weapon", cls:"rogue", rare:"3", ob:"从「强盗」处购买（10金）。" , purpose:"盗贼回旋刃，潜行攻击造成 40% 伤害但无限穿透并对首个敌人附加撕裂效果。" },
+    { id:"thiefs_dime", n:"盗贼铸币", en:"ThiefsDime", cat:"pet", ob:"从「强盗」处购买（1白金）。击败海盗入侵后。" , rare:"5" },
+    { id:"momentum_capacitor", n:"动量电容器", en:"MomentumCapacitor", cat:"material", ob:"从「强盗」处购买（50金）。击败全部三个机械 Boss 后。" , rare:"5" },
+    { id:"deep_wounder", n:"深渊裂斧", en:"DeepWounder", cat:"weapon", cls:"rogue", ob:"从「强盗」处购买（45金）。击败灾厄之影后。" , purpose:"盗贼投斧，潜行攻击使下一枚斧头造成 210% 伤害并高速飞行留下深渊灼痕。" , rare:"7" },
+    { id:"celestial_reaper", n:"掠星镰", en:"CelestialReaper", cat:"weapon", cls:"rogue", ob:"从「强盗」处购买（3白金）。击败月亮领主后。" , purpose:"盗贼镰刀，潜行攻击造成 90% 伤害并留下额外的伤害残影多段命中。" , rare:"11" },
+    { id:"bears_eye", n:"猫眼石", en:"BearsEye", cat:"pet", ob:"从「强盗」处购买（5白金）。" , rare:"5" },
+    { id:"frostbite_blaster", n:"霜牙冲击波", en:"FrostbiteBlaster", cat:"weapon", cls:"ranged", ob:"从「大法师」处购买（20金）。" , purpose:"发射冻伤光束的远程枪械，持续侵蚀敌人生命。" , rare:"5" },
+    { id:"icicle_trident", n:"冰锥三叉戟", en:"IcicleTrident", cat:"weapon", cls:"magic", ob:"从「大法师」处购买（20金）。" , purpose:"发射冰锥弹幕的三叉戟法杖，冰锥落点会碎裂成冰晶。" , rare:"5" },
+    { id:"ice_star", n:"冰花", en:"IceStar", cat:"weapon", cls:"rogue", ob:"从「大法师」处购买（20金）。" , purpose:"盗贼投掷冰星，潜行攻击令冰星无限穿透四秒并释放旋转碎片。" , rare:"5" },
+    { id:"arctic_bear_paw", n:"北极熊爪", en:"ArcticBearPaw", cat:"weapon", cls:"magic", ob:"从「大法师」处购买（35金）。击败全部三个机械 Boss 后。" , purpose:"挥出极寒熊爪撕咬敌人的魔法武器，爪击带有冰霜之力。" , rare:"6" },
+    { id:"frosty_flare", n:"霜冻引信", en:"FrostyFlare", cat:"weapon", cls:"rogue", ob:"从「大法师」处购买（35金）。击败全部三个机械 Boss 后。" , purpose:"盗贼冰系武器，潜行攻击改为降下追踪的幻影冰锥雨。" , rare:"6" },
+    { id:"cryophobia", n:"恐寒症", en:"Cryophobia", cat:"weapon", cls:"magic", rare:"6", ob:"从「大法师」处购买（35金）。击败全部三个机械 Boss 后。" , purpose:"发射恐寒波浪的法杖，寒潮会冻结接近的敌人。" },
+    { id:"cryogenic_staff", n:"寒极法杖", en:"CryogenicStaff", cat:"weapon", cls:"summon", ob:"从「大法师」处购买（35金）。击败全部三个机械 Boss 后。" , purpose:"召唤低温探针仆从协助作战，神话修饰语主要强化初始召唤体。" , rare:"6" },
+    { id:"absolute_zero", n:"绝对零度", en:"AbsoluteZero", cat:"weapon", cls:"melee", ob:"从「大法师」处购买（60金）。击败霜月全部迷你 Boss 后。" , purpose:"挥舞时绽放绝对零度寒光的近战巨剑，最佳修饰语为传说。" , rare:"8" },
+    { id:"eternal_blizzard", n:"恒吹雪", en:"EternalBlizzard", cat:"weapon", cls:"ranged", ob:"从「大法师」处购买（60金）。击败霜月全部迷你 Boss 后。" , purpose:"发射永恒暴风雪弹的远程弓，暴风雪弹会撕裂沿途的敌人。" , rare:"8" },
+    { id:"winters_fury", n:"凛冬之怒", en:"WintersFury", cat:"weapon", cls:"magic", ob:"从「大法师」处购买（60金）。击败霜月全部迷你 Boss 后。" , purpose:"召唤凛冬风暴的法杖，风暴会在敌人位置反复炸裂。" , rare:"8" },
+    { id:"frigid_monolith", n:"霜冻天塔柱", en:"FrigidMonolith", cat:"material", ob:"从「大法师」处购买（25金）。" , rare:"4" },
+    { id:"blood_rune", n:"血之符文", en:"BloodRune", cat:"material", ob:"从「大法师」处购买（1金）。持有寒冰弹幕时。" , rare:"14" }
+      ,
+    { id:"rage_bait", n:"红温诱饵", en:"Rage Bait", cat:"material", rare:"1", ob:"从「可疑猪贩」处购买（15银）。" , purpose:"红温诱饵，钓鱼时吸引更强的敌怪。" },
+    { id:"trusty_old_rod", n:"老伙计钓竿", en:"Trusty Old Rod", cat:"material", rare:"2", ob:"从「可疑猪贩」处购买（35金）。" , purpose:"老伙计钓竿，可疑猪贩推荐的强力钓竿。" },
+    { id:"fish_stocks", n:"钓鱼大盘", en:"Fish Stocks", cat:"material", rare:"1", ob:"从「可疑猪贩」处购买（7~77银）。" , purpose:"钓鱼大盘装置，实时显示鱼市行情。" },
+    { id:"the_pact", n:"契约", en:"The Pact", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（10金）。" , purpose:"契约饰品，与死神签订的保命契约。" },
+    { id:"gladiators_locket", n:"角斗士金锁", en:"Gladiator's Locket", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（25金）。" , purpose:"角斗士金锁饰品，盗贼职业的毕业级配件。" },
+    { id:"luxors_gift", n:"卢克索的礼物", en:"Luxor's Gift", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（15金）。" , purpose:"卢克索的礼物饰品，按月相周期提供增益。" },
+    { id:"fungal_symbiote", n:"真菌共生体", en:"Fungal Symbiote", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（15金）。" , purpose:"真菌共生体饰品，提供真菌增益协助生存。" },
+    { id:"unstable_granite_core", n:"不稳定花岗岩核心", en:"Unstable Granite Core", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（25金）。" , purpose:"不稳定花岗岩核心饰品，花岗岩能量护体。" },
+    { id:"frozen_cube", n:"冰立方", en:"Frozen Cube", cat:"weapon", cls:"rogue", rare:"3", ob:"从「可疑猪贩」处购买（15金）。" , purpose:"盗贼投掷武器，掷出冰块冻结敌人并碎裂成冰晶。" },
+    { id:"trinket_of_chi", n:"气功念珠", en:"Trinket of Chi", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（10金）。" , purpose:"气功念珠饰品，提供气功增益强化生存。" },
+    { id:"heart_of_darkness", n:"黑暗之心", en:"Heart of Darkness", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（5金）。" , purpose:"黑暗之心饰品，在黑暗中强化视野与输出。"  },
+    { id:"stress_pills", n:"压力药丸", en:"Stress Pills", cat:"accessory", rare:"3", ob:"从「可疑猪贩」处购买（5金）。" , purpose:"压力药丸饰品，受击时反弹伤害。" },
+    { id:"old_die", n:"老旧骰子", en:"Old Die", cat:"accessory", rare:"3", ob:"从「强盗」处购买（20金）。" , purpose:"老旧骰子饰品，为运气型的暴击带来变数。" },
+    { id:"tiger_climbing_gear", n:"猛虎攀爬装备", en:"Tiger Climbing Gear", cat:"accessory", ob:"从「强盗」处购买（5金）。" , purpose:"猛虎攀爬装备，允许抓附墙面并加速攀爬。" },
+    { id:"iv_drip_on_the_rocks", n:"冰点滴", en:"IV Drip on the Rocks", cat:"accessory", rare:"3", ob:"从「强盗」处购买（5金）。" , purpose:"冰点滴饰品，持续恢复生命值。" },
+    { id:"glove_of_precision", n:"精准手套", en:"Glove of Precision", cat:"accessory", rare:"7", ob:"从「强盗」处购买（45金）。" , purpose:"精准手套，显著提升远程武器的弹幕速度。" },
+    { id:"glove_of_recklessness", n:"鲁莽手套", en:"Glove of Recklessness", cat:"accessory", rare:"7", ob:"从「强盗」处购买（45金）。" , purpose:"鲁莽手套，以防御换取更高的弹幕速度。" },
+    { id:"ethereal_extorter", n:"虚空掠夺者", en:"Ethereal Extorter", cat:"summon", rare:"8", ob:"从「强盗」处购买（1白金）。" , purpose:"召唤虚空掠夺者仆从，吸取敌人的生命。" },
+    { id:"venerated_locket", n:"敬天神盗盒", en:"Venerated Locket", cat:"accessory", rare:"14", ob:"从「强盗」处购买（10白金）。" , purpose:"敬天神盗盒饰品，盗贼职业的毕业级配件。" },
+    { id:"dragon_scales", n:"浴火龙鳞", en:"Dragon Scales", cat:"accessory", rare:"15", ob:"从「强盗」处购买（15白金）。" , purpose:"浴火龙鳞饰品，受击时喷发龙炎反伤。" },
+    { id:"permafrosts_concoction", n:"永冻秘药", en:"Permafrost's Concoction", cat:"potion", rare:"5", ob:"从「大法师」处购买（20金）。" , purpose:"大法师特制的永冻秘药，饮用后获得强力增益。" },
+    { id:"magic_scarf_and_hat", n:"魔法围巾帽", en:"Magic Scarf and Hat", cat:"armor", rare:"5", ob:"从「大法师」处购买（5白金）。" , purpose:"魔法围巾帽套装，法师的仪式装备。" }
   ]
 }

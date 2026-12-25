@@ -70,3 +70,6 @@
 }
 .npc-v { font-size: 24rpx; color: var(--text); line-height: 1.7; margin-bottom: 8rpx; }
 .npc-v:last-child { margin-bottom: 0; }
+
+/* 可跳转商品的右箭头提示 */
+.sp-arrow { margin-left: auto; color: var(--text-faint, #9aa); font-size: 30rpx; line-height: 1; }

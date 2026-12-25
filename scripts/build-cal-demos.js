@@ -4,6 +4,19 @@ const path = require("path")
 const os = require("os")
 
 const report = require("./proj-full-report.json")
+const round2 = require("./proj-round2.json")
+// 二次配对人工剔除（infobox 无关图误抓：稀有度色图/debuff 图/毛绒玩具）
+const ROUND2_BAD = new Set(["corpus_avertor", "toxicant_twister", "the_atom_splitter", "sacrifice"])
+// 二次配对的描述性弹幕中文名（部分弹幕无官方独立汉化名，按图注命名）
+const MANUAL_PROJ = {
+  flesh_of_infidelity: "血肉弹",
+  molten_amputator: "圣焰弹",
+  the_storm: "风暴雷电",
+  dimension_tearing_disk: "弑神狱焰",
+  malachite: "孔雀翎弹",
+  mutated_truffle: "蘑菇轰炸机",
+  pristine_fury: "怒焰龙弹"
+}
 global.wx = { getStorageSync: () => ({}) }
 const cal = require("../pkg-cal/data/calamity-items")
 
@@ -49,8 +62,11 @@ const zhName = (projEn, url) => {
 // ---------- 组装 ----------
 const demos = {}
 let noZh = 0
-for (const [id, r] of Object.entries(report)) {
+const merged = Object.assign({}, report, round2)
+for (const [id, r] of Object.entries(merged)) {
   if (EXCLUDE.has(id)) continue
+  if (round2[id] && ROUND2_BAD.has(id)) continue
+  if (!round2[id] && r.projEn === "Weapons") continue // 一期规则：名字提取失败=结构异常
   const w = cal.items.find((i) => i.id === id)
   if (!w || w.cat !== "weapon") continue
   const zh = zhName(r.projEn, r.url)
@@ -58,7 +74,7 @@ for (const [id, r] of Object.entries(report)) {
   demos[id] = {
     url: r.url,
     kind: r.kind,
-    proj: zh || r.projEn || w.en
+    proj: MANUAL_PROJ[id] || zh || r.projEn || w.en
   }
 }
 Object.assign(demos, BASE)
@@ -70,7 +86,7 @@ const file = "// 灾厄武器特效演示：弹幕资源清单（" + Object.keys
   "// 资源：官方 Wiki infobox 弹幕图直链（/images/ 路径可直连；Special:FilePath 有 UA 防护不可用）\n" +
   "// kind: GIF=弹幕动画循环 / PNG=弹幕特写（页面配浮动动画）\n" +
   "// 配对/扩容：scripts/pair-cal-full.js 渲染 infobox 提取 + 微信 UA 直链校验；剔除规则：弹幕图=武器本体（投掷类，图与头图重复）\n" +
-  "module.exports = {\n  ver: \"2026-12-18\",\n  demos: {\n" + lines.join(",\n") + "\n  }\n}\n"
+  "module.exports = {\n  ver: \"2026-12-25\",\n  demos: {\n" + lines.join(",\n") + "\n  }\n}\n"
 fs.writeFileSync(path.join(__dirname, "..", "pkg-cal", "data", "calamity-demos.js"), file, "utf8")
 
 const clsCnt = {}

@@ -73,9 +73,10 @@
       <view class="sh-sec">
         <view class="sec-title"><view class="diamond" /><text class="sec-t">售卖商品</text></view>
         <block wx:if="{{cur.shop.length}}">
-          <view class="shop card" wx:for="{{cur.shop}}" wx:key="index">
+          <view class="shop card {{item.iid ? 'tappable' : ''}}" wx:for="{{cur.shop}}" wx:key="index" bindtap="onShopTap" data-id="{{item.iid}}" data-where="{{item.where}}">
             <view class="sp-head">
               <text class="sp-n">{{item.n}}</text>
+              <text class="sp-arrow" wx:if="{{item.iid}}">›</text>
               <text class="sp-p px" wx:if="{{item.p}}">{{item.p}}</text>
             </view>
             <text class="sp-d" wx:if="{{item.cond}}">{{item.cond}}</text>
