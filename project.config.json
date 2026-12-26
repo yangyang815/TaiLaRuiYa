@@ -52,6 +52,10 @@
       {
         "type": "folder",
         "value": "docs"
+      },
+      {
+        "type": "folder",
+        "value": ".sheet-materials"
       }
     ],
     "include": []

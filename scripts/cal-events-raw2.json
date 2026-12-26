@@ -1,0 +1,204 @@
+[
+ {
+  "id": "The_Torch_God",
+  "intro": "All torches fired during the event now only deal 1 damage in all difficulties. However, they will inflict debuffs which scale with difficulty:",
+  "npcs": [
+   "Cursed Inferno",
+   "Frostburn",
+   "On Fire!",
+   "Expert Mode",
+   "Revengeance Mode",
+   "Death Mode"
+  ]
+ },
+ {
+  "id": "Lantern_Night",
+  "intro": "One new music box can be obtained during the Lantern Night event while the Vanilla Calamity Mod Music is enabled. The Lantern Night event can be manually toggled with the Lantern Center, which is sold by the Princess.",
+  "npcs": [
+   "Lantern Center",
+   "Music box",
+   "Princess",
+   "Music Box (Lantern Festival)"
+  ]
+ },
+ {
+  "id": "Blood_Moon",
+  "intro": "In Death Mode, enemy spawn rates are massively increased during Blood Moons.",
+  "npcs": [
+   "Bloody Tear",
+   "Blood Orb",
+   "Potions",
+   "Hardmode",
+   "Burning Blood",
+   "Dreadnautilus"
+  ]
+ },
+ {
+  "id": "Goblin_Army",
+  "intro": "",
+  "npcs": [
+   "Goblin Battle Standard",
+   "Revengeance Mode",
+   "Hardmode",
+   "Goblin Sorcerer",
+   "Goblin Warlock",
+   "Shadowflame Apparition"
+  ]
+ },
+ {
+  "id": "Rain",
+  "intro": "Rain can be toggled using the Torrential Tear tool. It will also begin to rain upon summoning Storm Weaver when outside of the Boss Rush.",
+  "npcs": [
+   "Torrential Tear",
+   "Storm Weaver",
+   "Fearless Goldfish Warrior",
+   "Space",
+   "Cloud Elemental",
+   "Tin Helmet"
+  ]
+ },
+ {
+  "id": "Slime_Rain",
+  "intro": "One new music box can be obtained during the Slime Rain event while the Vanila Calamity Mod Music is enabled.",
+  "npcs": [
+   "Music box",
+   "Music Box (Slime Rain) (VCMM)"
+  ]
+ },
+ {
+  "id": "Acid_Rain",
+  "intro": "The Acid Rain is a weather event that has a 1/360000 chance to start every tick (1/6000 every second) after the Eye of Cthulhu has been defeated.",
+  "npcs": [
+   "Caustic Tear",
+   "Acid Rain",
+   "Eye of Cthulhu",
+   "Aquatic Scourge",
+   "Polterghast"
+  ]
+ },
+ {
+  "id": "Sandstorm",
+  "intro": "",
+  "npcs": [
+   "Arid Artifact",
+   "Desert Scourge",
+   "Mighty Wind",
+   "Forbidden Fragment",
+   "Mini boss",
+   "Great Sand Shark"
+  ]
+ },
+ {
+  "id": "Pirate_Invasion",
+  "intro": "One new ranged weapon is dropped during the Pirate Invasion by Pirate Deadeyes.",
+  "npcs": [
+   "Pirate Map",
+   "Ranged weapon",
+   "Pirate Deadeye",
+   "Midas Prime"
+  ]
+ },
+ {
+  "id": "Solar_Eclipse",
+  "intro": "",
+  "npcs": [
+   "Solar Tablet",
+   "Expert Mode",
+   "Darksun Fragment",
+   "Deadly Sphere",
+   "Defective Sphere",
+   "Psycho"
+  ]
+ },
+ {
+  "id": "Frost_Moon",
+  "intro": "",
+  "npcs": [
+   "Naughty Present",
+   "The Devourer of Gods",
+   "Expert Mode",
+   "Ice Queen",
+   "Endothermic Energy"
+  ]
+ },
+ {
+  "id": "Pumpkin_Moon",
+  "intro": "",
+  "npcs": [
+   "Pumpkin Moon Medallion",
+   "The Devourer of Gods",
+   "Expert Mode",
+   "Pumpking",
+   "Nightmare Fuel"
+  ]
+ },
+ {
+  "id": "Old_One's_Army",
+  "intro": "",
+  "npcs": [
+   "Eternia Crystal",
+   "Etherian Goblin",
+   "Etherian Goblin Bomber",
+   "Etherian Javelin Thrower",
+   "Etherian Lightning Bug",
+   "Glacial State"
+  ]
+ },
+ {
+  "id": "Martian_Madness",
+  "intro": "The Martian Madness can be summoned using the Martian Distress Remote. A magic gun, a rogue bomb, and a unique ranged weapon are dropped by various enemies during the Martian Madness invasion.",
+  "npcs": [
+   "Martian Distress Remote",
+   "Magic gun",
+   "Rogue",
+   "Bombs",
+   "Ranged weapon",
+   "Martian Officer"
+  ]
+ },
+ {
+  "id": "Lunar_Events",
+  "intro": "All event enemies spawned during the event have a chance to drop Lunar Fragments from their respective pillars as well as Meld Blobs, a crafting material used for Meld Constructs.",
+  "npcs": [
+   "Lunatic Cultist",
+   "Lunar Fragment",
+   "Meld Blob",
+   "Meld Construct",
+   "Nebula Pillar",
+   "Nebula Fragment"
+  ]
+ },
+ {
+  "id": "Boss_Rush",
+  "intro": "The Boss Rush is a special event activated by using Terminus, an item obtained from the shrine at the bottom of the Abyss. During the event, all vanilla and Calamity bosses will spawn in a unique sequence, each with their own modified behaviors and buffed stats.",
+  "npcs": [
+   "Terminus",
+   "Shrine",
+   "Abyss",
+   "Rock",
+   "Music Box (Boss Rush - Tier 1)",
+   "Music Box (Boss Rush - Tier 2)"
+  ]
+ },
+ {
+  "id": "Notes",
+  "intro": "",
+  "npcs": [
+   "Configuration option",
+   "Music",
+   "Death Mode"
+  ]
+ },
+ {
+  "id": "See_Also",
+  "intro": "",
+  "npcs": [
+   "Template:Game mechanics",
+   "Template talk:Game mechanics",
+   "Game mechanics",
+   "Damage reduction",
+   "Defense damage",
+   "Enchantment"
+  ]
+ }
+]

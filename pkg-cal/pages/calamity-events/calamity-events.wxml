@@ -1,0 +1,64 @@
+<view class="page-root {{themeClass}} cal-root ev-root">
+
+  <view class="nav" style="padding-top:{{statusBarHeight}}px;padding-right:{{capsuleRight}}px;">
+    <view class="back tappable" bindtap="back">‹</view>
+    <text class="nav-t">灾厄事件图鉴</text>
+    <view class="nav-ph" />
+  </view>
+
+  <view class="intro card">{{intro}}</view>
+
+  <!-- 分类 tab -->
+  <view class="cats">
+    <view class="cat-tab {{catIndex === index ? 'on' : ''}} tappable" wx:for="{{cats}}" wx:key="k"
+      bindtap="onCat" data-i="{{index}}">{{item.n}}</view>
+  </view>
+
+  <!-- 事件列表（按分类分组） -->
+  <block wx:for="{{cats}}" wx:for-item="cat" wx:for-index="ci" wx:key="k">
+    <block wx:if="{{ci === catIndex}}">
+      <view class="ev-item card tappable" wx:for="{{groups[cat.k]}}" wx:for-item="eid" wx:key="*this"
+        bindtap="onEvent" data-id="{{eid}}">
+        <view class="ev-col flex-1">
+          <view class="ev-head">
+            <text class="ev-n">{{events[eid].n}}</text>
+            <text class="ev-en px" wx:if="{{events[eid].en !== events[eid].n}}">{{events[eid].en}}</text>
+          </view>
+          <text class="ev-i px">{{events[eid].intro}}</text>
+        </view>
+        <text class="ev-go px">›</text>
+      </view>
+    </block>
+  </block>
+
+  <view class="foot px">数据基准 {{ver}} · 对照官方 Wiki 核对 · 中文名为社区通用译名</view>
+
+  <!-- 半屏详情 -->
+  <view class="mask" wx:if="{{cur}}" bindtap="closeSheet" />
+  <view class="sheet" wx:if="{{cur}}" catchtap="noop">
+    <view class="sheet-handle" bindtap="closeSheet" />
+    <view class="sh-head">
+      <view class="col flex-1">
+        <view class="row">
+          <text class="sh-n">{{cur.n}}</text>
+          <text class="tag tag-npc sh-tag" wx:if="{{cur.en !== cur.n}}">{{cur.en}}</text>
+        </view>
+      </view>
+    </view>
+    <scroll-view class="sh-body" scroll-y>
+      <text class="sh-intro">{{cur.intro}}</text>
+
+      <view class="sh-sec" wx:if="{{cur.points.length}}">
+        <view class="sec-title"><view class="diamond" /><text class="sec-t">机制要点</text></view>
+        <text class="sh-li" wx:for="{{cur.points}}" wx:for-item="pt" wx:key="index">· {{pt}}</text>
+      </view>
+
+      <view class="sh-sec" wx:if="{{cur.drops.length}}">
+        <view class="sec-title"><view class="diamond" /><text class="sec-t">关键掉落</text></view>
+        <view class="drop-tags">
+          <text class="d-tag" wx:for="{{cur.drops}}" wx:for-item="d" wx:key="index">{{d}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

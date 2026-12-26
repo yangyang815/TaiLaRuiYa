@@ -1,0 +1,96 @@
+<view class="page-root {{themeClass}} cal-root craft-root">
+
+  <view class="nav" style="padding-top:{{statusBarHeight}}px;padding-right:{{capsuleRight}}px;">
+    <view class="back tappable" bindtap="back">‹</view>
+    <text class="nav-t">灾厄合成树</text>
+    <view class="nav-ph" />
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search card">
+    <input class="search-input" placeholder="搜索物品名（如：永冻秘药）" value="{{kw}}" bindinput="onInput" confirm-type="search" />
+  </view>
+
+  <!-- 树视图 -->
+  <block wx:if="{{rows}}">
+    <view class="sec-title"><view class="diamond" /><text class="sec-t">{{target.name}} · 合成树</text>
+      <text class="sec-more px">点击节点展开 / 折叠</text>
+    </view>
+    <view class="tree card">
+      <view class="t-row {{item.status}} tappable" wx:for="{{rows}}" wx:key="index"
+        style="padding-left: {{20 + item.depth * 44}}rpx;"
+        bindtap="onRowTap" data-index="{{index}}">
+        <view class="t-fold {{item.hasKids ? '' : 'leaf'}}">
+          <text wx:if="{{item.hasKids}}">{{item.collapsed ? '+' : '−'}}</text>
+        </view>
+        <image wx:if="{{item.icon}}" class="t-art" src="{{item.icon}}" mode="aspectFit" />
+        <text wx:else class="t-art t-art-ph">⚗</text>
+        <view class="t-col flex-1">
+          <view class="t-line">
+            <text class="t-name">{{item.name}}</text>
+            <text class="t-count px" wx:if="{{item.count > 1}}">×{{item.count}}</text>
+            <text class="t-flag px" wx:if="{{item.depth === 0}}">目标</text>
+            <text class="t-have px" wx:if="{{item.status === 'have'}}">已有</text>
+          </view>
+          <text class="t-sub" wx:if="{{item.craftable}}">可在 {{item.station}} 合成 · 点击节点切换为合成目标</text>
+          <text class="t-sub" wx:elif="{{item.obtain}}">{{item.obtain}}</text>
+        </view>
+        <view class="t-ops">
+          <view class="t-op tappable" wx:if="{{item.craftable}}" catchtap="rowToTarget" data-index="{{index}}">→</view>
+          <view class="t-op add tappable" wx:if="{{!item.inBook || item.status !== 'have'}}" catchtap="onAddHave" data-index="{{index}}">+</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 替代配方 -->
+    <view class="alt card" wx:if="{{altRecipes.length}}">
+      <text class="alt-t px">另有 {{altRecipes.length}} 种替代配方：</text>
+      <text class="alt-l px" wx:for="{{altRecipes}}" wx:key="index">{{item.stationCn}}</text>
+    </view>
+
+    <!-- 缺料清单 -->
+    <block wx:if="{{missing.length}}">
+      <view class="sec-title"><view class="diamond" /><text class="sec-t">还缺 {{missing.length}} 种</text>
+        <text class="sec-more px">点击 + 快速标记已有</text>
+      </view>
+      <view class="miss card">
+        <view class="mi tappable" wx:for="{{missing}}" wx:key="id">
+          <text class="mi-n">{{item.name}}</text>
+          <view class="t-op add tappable" catchtap="onAddHave" data-index="{{index}}">+</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 已标记材料 -->
+    <block wx:if="{{haveChips.length}}">
+      <view class="sec-title"><view class="diamond" /><text class="sec-t">已标记已有</text>
+        <text class="sec-more px">点击标签取消</text>
+      </view>
+      <view class="chips card">
+        <view class="chip tappable" wx:for="{{haveChips}}" wx:key="id" bindtap="onRemoveHave" data-id="{{item.id}}">
+          <text class="chip-n px">{{item.name}} ✕</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="back-list tappable" bindtap="filterList" data-kw="{{kw}}">
+      <text class="px">‹ 返回配方列表</text>
+    </view>
+  </block>
+
+  <!-- 配方列表 -->
+  <block wx:else>
+    <view class="sec-title"><view class="diamond" /><text class="sec-t">可合成配方</text><text class="sec-more px">{{list.length}} 件</text></view>
+    <view class="r-item card tappable" wx:for="{{list}}" wx:key="result" bindtap="onPick" data-id="{{item.result}}">
+      <image wx:if="{{item.icon}}" class="r-ico" src="{{item.icon}}" mode="aspectFit" />
+      <text wx:else class="r-ph">⚗</text>
+      <view class="col flex-1">
+        <text class="r-name">{{item.name}}</text>
+        <text class="r-st px">@ {{item.stationCn}}</text>
+      </view>
+      <text class="r-go px">›</text>
+    </view>
+    <view class="foot px" wx:if="{{!list.length}}">没有匹配的配方，换个关键词试试</view>
+  </block>
+
+</view>

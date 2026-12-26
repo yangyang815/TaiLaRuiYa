@@ -1,0 +1,39 @@
+/* 灾厄事件图鉴（复用 NPC 图鉴布局） */
+.page-root { min-height: 100vh; padding-bottom: 60rpx; }
+.nav { display: flex; align-items: center; padding-left: 24rpx; padding-bottom: 16rpx; }
+.back { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; font-size: 40rpx; border-radius: 12rpx; background: var(--sheet-bg, rgba(255,255,255,.08)); }
+.nav-t { flex: 1; text-align: center; font-size: 32rpx; font-weight: 600; }
+.nav-ph { width: 56rpx; }
+.intro { margin: 10rpx 20rpx; padding: 20rpx 24rpx; font-size: 23rpx; line-height: 1.8; color: var(--text-main); }
+.cats { display: flex; margin: 16rpx 20rpx 4rpx; gap: 12rpx; }
+.cat-tab { flex: 1; text-align: center; padding: 14rpx 0; font-size: 25rpx; border-radius: 12rpx; background: var(--sheet-bg, rgba(255,255,255,.08)); color: var(--text-dim); }
+.cat-tab.on { background: var(--head-ac, #E85555); color: #fff; font-weight: 600; }
+.ev-item { display: flex; align-items: center; margin: 12rpx 20rpx; padding: 18rpx 22rpx; }
+.ev-col { display: flex; flex-direction: column; }
+.ev-head { display: flex; align-items: center; gap: 12rpx; }
+.ev-n { font-size: 29rpx; font-weight: 700; }
+.ev-en { color: var(--text-dim); }
+.ev-i { font-size: 21rpx; color: var(--text-dim); margin-top: 6rpx; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ev-go { color: var(--text-faint, #9aa); font-size: 30rpx; }
+.foot { text-align: center; padding: 36rpx 0 20rpx; }
+
+/* 半屏详情（复用 NPC 图鉴样式） */
+.mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.55); z-index: 60; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; border-radius: 28rpx 28rpx 0 0; padding: 20rpx 28rpx 40rpx; background: var(--sheet-bg, #1a1a2e); max-height: 78vh; }
+.sheet-handle { width: 72rpx; height: 8rpx; border-radius: 4rpx; background: rgba(255, 255, 255, 0.25); margin: 8rpx auto 18rpx; }
+.sh-head { display: flex; align-items: center; margin-bottom: 10rpx; }
+.sh-n { font-size: 34rpx; font-weight: 700; }
+.sh-tag { background: rgba(232, 85, 85, 0.2); color: #E85555; font-size: 18rpx; padding: 2rpx 12rpx; border-radius: 6rpx; }
+.sh-body { max-height: 56vh; }
+.sh-intro { display: block; font-size: 23rpx; line-height: 1.8; color: var(--text-main); }
+.sh-sec { margin-top: 20rpx; }
+.sh-li { display: block; font-size: 22rpx; line-height: 1.9; color: var(--text-main); padding-left: 6rpx; }
+.drop-tags { display: flex; flex-wrap: wrap; gap: 10rpx; }
+.d-tag { font-size: 20rpx; padding: 6rpx 16rpx; border-radius: 999rpx; background: rgba(232, 85, 85, 0.14); color: #E85555; }
+.sec-title { display: flex; align-items: center; margin: 0 0 12rpx; }
+.diamond { width: 12rpx; height: 12rpx; transform: rotate(45deg); background: var(--head-ac, #E85555); margin-right: 12rpx; }
+.sec-t { font-size: 27rpx; font-weight: 600; }
+.tag-npc { background: rgba(232, 85, 85, 0.2); color: #E85555; }
+.col { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; gap: 12rpx; }
+.flex-1 { flex: 1; min-width: 0; }

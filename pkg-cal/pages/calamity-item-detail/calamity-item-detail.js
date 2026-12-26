@@ -3,6 +3,7 @@
 const cal = require("../../data/calamity-items")
 const ICONS = require("../../data/calamity-item-icons")
 const bosses = require("../../data/calamity-bosses")
+const recipes = require("../../data/calamity-recipes")
 const ads = require("../../../utils/ads")
 const dex = require("../../../utils/dex")
 
@@ -172,6 +173,7 @@ Page({
       obText: obText,
       obLinks: obLinks,
       usageText: usageText,
+      hasCraft: !!(e && recipes.RECIPES.find((r) => r.result === e.id)),
       recs: buildRecs(e, boss)
     })
     if (e) wx.setNavigationBarTitle({ title: "灾厄图鉴 · " + e.n })
@@ -195,6 +197,10 @@ Page({
   onBoss () {
     const e = this.data.e
     if (e && e.boss) wx.navigateTo({ url: "/pkg-cal/pages/calamity-boss/calamity-boss?id=" + e.boss })
+  },
+  goCraft () {
+    const e = this.data.e
+    if (e) wx.navigateTo({ url: "/pkg-cal/pages/calamity-craft/calamity-craft?id=" + e.id })
   },
   back () {
     const pages = getCurrentPages()

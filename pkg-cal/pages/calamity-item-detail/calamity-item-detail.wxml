@@ -63,6 +63,12 @@
       </view>
     </block>
 
+    <!-- 合成树入口：有配方的物品显示 -->
+    <view class="craft card tappable" wx:if="{{hasCraft}}" bindtap="goCraft">
+      <text class="craft-t">⚗ 查看合成树</text>
+      <text class="craft-go px">›</text>
+    </view>
+
     <!-- 来源 Boss 入口 -->
     <block wx:if="{{e.boss}}">
       <view class="src card card-gold tappable" bindtap="onBoss">

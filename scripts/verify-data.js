@@ -188,7 +188,7 @@ rogue.length === 0 ? ok('页面/组件无绕过 store 的直接存储访问') : 
 /* ========== 6. 体积红线 ========== */
 sec('6. 包体积红线')
 let total = 0
-const skipDirs = new Set(['.git', '.workbuddy', 'node_modules', 'scripts'])
+const skipDirs = new Set(['.git', '.workbuddy', 'node_modules', 'scripts', '.sheet-materials'])
 ;((appJson && appJson.subpackages) || []).forEach(sp => skipDirs.add(sp.root))
 let packIgnore = []
 try {

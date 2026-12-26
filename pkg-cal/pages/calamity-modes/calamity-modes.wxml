@@ -1,0 +1,75 @@
+<view class="page-root {{themeClass}} cal-root modes-root">
+
+  <view class="nav" style="padding-top:{{statusBarHeight}}px;padding-right:{{capsuleRight}}px;">
+    <view class="back tappable" bindtap="back">‹</view>
+    <text class="nav-t">难度模式</text>
+    <view class="nav-ph" />
+  </view>
+
+  <view class="intro card">{{intro}}</view>
+
+  <!-- 难度层级 -->
+  <view class="sec-title"><view class="diamond" /><text class="sec-t">难度层级</text></view>
+  <view class="levels card">
+    <view class="lv {{item.k}}" wx:for="{{levels}}" wx:key="k">
+      <view class="lv-head">
+        <text class="lv-n">{{item.n}}</text>
+        <text class="lv-en px">{{item.en}}</text>
+      </view>
+      <text class="lv-d">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <!-- 复仇模式 -->
+  <view class="sec-title"><view class="diamond" /><text class="sec-t">复仇模式</text><text class="sec-more px">Revengeance</text></view>
+  <view class="m-sec card">
+    <text class="m-k">激活方式</text>
+    <text class="m-v">{{rev.activate}}</text>
+  </view>
+  <view class="m-sec card">
+    <text class="m-k">{{rev.mechanics.title}}</text>
+    <view class="m-item" wx:for="{{rev.mechanics.items}}" wx:key="n">
+      <text class="m-in">{{item.n}}</text>
+      <text class="m-id">{{item.d}}</text>
+    </view>
+  </view>
+  <view class="m-sec card">
+    <text class="m-k">{{rev.general.title}}</text>
+    <text class="m-li" wx:for="{{rev.general.items}}" wx:key="index">{{item}}</text>
+  </view>
+  <view class="m-sec card">
+    <text class="m-k">{{rev.ai.title}}</text>
+    <text class="m-li" wx:for="{{rev.ai.items}}" wx:key="index">{{item}}</text>
+  </view>
+  <view class="m-sec card">
+    <text class="m-k">{{rev.drops.title}}</text>
+    <view class="m-item" wx:for="{{rev.drops.items}}" wx:key="n">
+      <text class="m-in">{{item.n}}</text>
+      <text class="m-id dim">{{item.src}}</text>
+    </view>
+  </view>
+
+  <!-- 死亡模式 -->
+  <view class="sec-title"><view class="diamond" /><text class="sec-t">死亡模式</text><text class="sec-more px">Death Mode</text></view>
+  <view class="m-sec card">
+    <text class="m-k">激活方式</text>
+    <text class="m-v">{{death.activate}}</text>
+  </view>
+  <view class="m-sec card">
+    <view class="m-item" wx:for="{{death.items}}" wx:key="n">
+      <text class="m-in">{{item.n}}</text>
+      <text class="m-id">{{item.d}}</text>
+    </view>
+  </view>
+
+  <!-- FAQ -->
+  <view class="sec-title"><view class="diamond" /><text class="sec-t">常见问题</text></view>
+  <view class="faq card">
+    <view class="f-item" wx:for="{{faq}}" wx:key="q">
+      <text class="f-q">Q：{{item.q}}</text>
+      <text class="f-a">{{item.a}}</text>
+    </view>
+  </view>
+
+  <view class="foot px">数据基准 {{ver}} · 对照官方 Wiki 核对 · 中文名为社区通用译名</view>
+</view>

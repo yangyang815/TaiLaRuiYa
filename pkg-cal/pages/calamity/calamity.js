@@ -36,6 +36,15 @@ Page({
   onNpcs () {
     wx.navigateTo({ url: "/pkg-cal/pages/calamity-npcs/calamity-npcs" })
   },
+  onEvents () {
+    wx.navigateTo({ url: "/pkg-cal/pages/calamity-events/calamity-events" })
+  },
+  onModes () {
+    wx.navigateTo({ url: "/pkg-cal/pages/calamity-modes/calamity-modes" })
+  },
+  onCraft () {
+    wx.navigateTo({ url: "/pkg-cal/pages/calamity-craft/calamity-craft" })
+  },
   back () {
     const pages = getCurrentPages()
     if (pages.length > 1) wx.navigateBack()
